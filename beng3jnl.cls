@@ -25,12 +25,13 @@
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[english]{babel}
 \RequirePackage{amsmath,amsfonts,amssymb}
+\RequirePackage{siunitx} 
 \RequirePackage{mathpazo}
 \RequirePackage[scaled]{helvet}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{url}
 %\RequirePackage[colorlinks=true, allcolors=black]{hyperref}
-\RequirePackage[colorlinks=true, citecolor=black, linkcolor=black, urlcolor=color4]{hyperref}
+\RequirePackage[colorlinks=true, citecolor=color4, linkcolor=color4, urlcolor=color4]{hyperref}
 \RequirePackage{pifont}
 %% v1.6: add line numbers toggle
 \RequirePackage[running]{lineno}
@@ -111,7 +112,7 @@
                 figurename=Figure,%
                 singlelinecheck=off,%
                 justification=RaggedRight]{caption}
-
+\RequirePackage{gensymb}
 \setlength{\columnsep}{24pt} % Distance between the two columns of text
 \setlength{\parindent}{12pt} % Paragraph indent
 

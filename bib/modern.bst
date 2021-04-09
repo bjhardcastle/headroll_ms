@@ -1583,12 +1583,19 @@ FUNCTION {incollection}
 FUNCTION {inproceedings}
 { output.bibitem
   format.authors "author" output.check
-  new.block
+    new.block
+  no.blank.or.punct
+add.blank
+  format.date parenthesize
+add.blank
+  "year" output.check
+new.block
+no.blank.or.punct
   format.title "title" output.check
-  new.block
+new.block
   format.in.ed.booktitle "booktitle" output.check
   format.bvolume output
-  new.sentence
+ % new.sentence
   format.number.series output
   publisher empty$
     { format.organization.address output }
@@ -1596,12 +1603,13 @@ FUNCTION {inproceedings}
       format.publisher.address output
     }
   if$
-  format.date "year" output.check
-  date.block
-  add.blank
+ % add.blank
+ format.date "year" output.check
+new.block
   format.pages "pages" output.check
   new.block
-  format.note output
+format.doi output
+no.blank.or.punctuation
 %  output.web.refs  % urlbst
   fin.entry
 }
@@ -1619,7 +1627,8 @@ FUNCTION {manual}
   format.edition output
   format.date "year" output.check
   % new.block       ++++ REMOVED (to get comma before note)
-  format.note output
+ format.doi output
+no.blank.or.punctuation
   fin.entry
 }
 
@@ -1644,8 +1653,15 @@ FUNCTION {proceedings}
   format.editors output
   editor format.key output
 %  add.colon
-  new.block
-  format.btitle "title" output.check
+new.block
+  no.blank.or.punct
+add.blank
+  format.date parenthesize
+add.blank
+  "year" output.check
+new.block
+no.blank.or.punct
+format.btitle "title" output.check
   format.bvolume output
   new.sentence
   format.number.series output
@@ -1655,10 +1671,11 @@ FUNCTION {proceedings}
       format.publisher.address output
     }
   if$
-  format.date "year" output.check
+  
   % new.block       ++++ REMOVED (to get comma before note)
-  format.note output
-  fin.entry
+format.doi output
+no.blank.or.punctuation
+fin.entry
 }
 
 FUNCTION {techreport}
