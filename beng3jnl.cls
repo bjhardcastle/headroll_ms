@@ -115,6 +115,7 @@
 \RequirePackage{gensymb}
 \setlength{\columnsep}{24pt} % Distance between the two columns of text
 \setlength{\parindent}{12pt} % Paragraph indent
+\setlength{\parskip}{12pt}
 
 % Set document color scheme
 \definecolor{black50}{gray}{0.5} % 50% black for hrules
