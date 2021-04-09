@@ -1,0 +1,123 @@
+%% ################################################
+% OPTIONS
+
+% compile figures
+\newif\ifshowfig
+\showfigfalse
+
+% intersperse figures in text (versus all at end)
+\newif\ifintersperse
+\interspersefalse
+
+% superscript citations (easier to read text in draft)
+\newif\ifsupercite
+\supercitetrue
+
+%% ################################################
+
+\documentclass[onecolumn,lineno]{beng3jnl}
+\articletype{ben} 
+% for twocolumn option:
+% set \RequirePackage[switch]{lineno} in .cls file
+
+\begin{document}
+
+% % title, authors, abstract
+% \subfile{sub/titlepage} 
+
+% % start line numbers after firstpage material
+\linenumbers
+
+%% ################################################
+\section{Introduction}
+% iuh \tb{} iuh \ea. lkj  
+ \figchirp{}A. kjhfskdfjh sdkfjkjB \citep{El_Jundi2010-af,Wolff2015-uf,Omoto2017-ei,Chen2013-wq,Longden2017-qs,Krapp1996-cd}
+%Previous work on roll gaze stabilization in blowflies (method, sensory systems involved, performance), reasons for a comparative approach with these species (differing flight behaviours, VS cell morphology differences imply roll detected differently so implementation of stabilization reflexes may also vary, lack of ocelli in horseflies makes interesting edge case)
+
+%% ################################################
+%% ################################################
+\section{Results}
+
+%% ################################################
+\subsection{Hoverfly gaze stabilization performance improves at high-speed}
+
+
+To evaluate gaze stabilization performance across species of fly, we used a tethered-flight paradigm to induce rotations of the thorax around the longitudinal ('roll') axis of the animal (\figchirp{}A, left). The resulting roll angles of the thorax and the head were captured on a high-speed camera, measured relative to the vertical axis (\figchirp{}A, right). Previous studies using a similar setup demonstrated that in response to sinusoidal oscillations of its thorax, the blowfly \cv makes counter-directional roll rotations of its head to maintain an upright orientation, thus stabilizing its gaze \citep{Hengstenberg1986-tl,Schwyn2011-xh}. Here, we observed the same behavior in response to a sinusoidal 'chirp' stimulus, which varied in oscillation frequency over time (\figchirp{}B, top). Initially, at low frequencies, 
+% Briefly, we mounted flies to a step motor which oscillated the thorax around the longitudinal axis, simulating body-roll perturbations. Diffuse light was delivered from the dorsal hemisphere while a dark ground in the ventral hemisphere provided a horizon as a visual reference for stabilization. 
+
+%% ################################################
+% FIGURE
+\ifintersperse\subfile{sub/figchirp}\else\fi
+
+%% ################################################
+\subsection{Haltere removal does not impact high-speed performance in hoverflies}
+
+%% ################################################
+% FIG
+%  \ifintersperse\subfile{sub/figcycles}\else\fi
+
+%% ################################################
+\subsection{Hoverfly gaze stabilization is effective over a wider range of frequencies than other flies}
+
+%% ################################################
+% FIG
+\ifintersperse\subfile{sub/figslipspeed}\else\fi
+
+%% ################################################
+% FIG
+\ifintersperse\subfile{sub/figbode}\else\fi
+
+%% ################################################
+\subsection{Hoverfly neck anatomy may facilitate stabilization through inertial damping}
+
+%% ################################################
+% FIG
+\ifintersperse\subfile{sub/figepisyrphus}\else\fi
+
+%% ################################################
+% FIG
+\ifintersperse\subfile{sub/figmodel}\else\fi
+
+%% ################################################
+%% ################################################
+\section{Discussion}
+
+%% ################################################
+%% ################################################
+\bibliography{bib/paperpile}
+
+%% ################################################
+% \subfile{sub/end}
+
+%% ################################################
+%% ################################################
+\section{Materials and methods}
+\subsection{Roll stabilization experiments} 
+\subsubsection{Fly preparation}
+\subsubsection{Stimulus apparatus}
+\subsubsection{Experimental protocol}
+
+%% ################################################
+%% ################################################
+%% FIGURES (if not interspersed)
+\ifintersperse
+\else\newpage\section{Figures}\subfile{sub/allfigs}
+\fi
+
+%% ################################################
+%% ################################################
+% SUPPLEMENTARY INFO
+
+\ifintersperse
+\newpage
+\section{Supplementary information}
+\setcounter{figure}{0}
+\captionsetup{labelformat=S}
+%% ################################################
+% FIG
+\subfile{sub/figmodelsuppl}
+\else\fi
+
+%% ################################################
+%% ################################################
+\end{document}

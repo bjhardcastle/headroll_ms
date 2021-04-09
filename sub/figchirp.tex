@@ -1,0 +1,31 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+
+\begin{figure*}[htb!]
+\begin{minipage}[c]{\textwidth}
+\renewcommand{\familydefault}{\sfdefault}\normalfont
+
+\centering
+\ifshowfig
+\includegraphics[width=\textwidth]{figs/fig1fullwidth.jpg} \else \fi
+
+\caption[Figure 1]{
+\begin{internallinenumbers}
+\textbf{-- Chirp stimuli}
+
+ \begin{enumerate}
+
+    \item sdf
+    \item sdfds
+ 
+ \end{enumerate}
+\end{internallinenumbers}
+}%
+\label{fig:chirp}
+
+\end{minipage}
+\end{figure*}
+
+\end{document}
