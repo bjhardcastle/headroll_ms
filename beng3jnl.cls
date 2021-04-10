@@ -49,6 +49,36 @@
 \newcommand{\copyrightfont}{\normalfont\sffamily\fontsize{7}{9}\selectfont}
 \newcommand{\footerfont}{\normalfont\sffamily\fontsize{8}{10}\selectfont}
 
+% \SetMathAlphabet\mathsf{normal}{OT1}{cmms}{m}{n}
+% \RequirePackage{sansmath}
+\DeclareMathVersion{sans}
+\SetSymbolFont{operators}{sans}{OT1}{cmsmf}{m}{n}
+\SetSymbolFont{letters}{sans}{OML}{cmssm}{m}{it}
+\SetSymbolFont{symbols}{sans}{OMS}{cmsssy}{m}{n}
+\SetMathAlphabet{\mathit}{sans}{OT1}{cmssm}{m}{sl}
+\SetMathAlphabet{\mathbf}{sans}{OT1}{cmsssy}{bx}{n}
+\SetMathAlphabet{\mathtt}{sans}{OT1}{cmssex}{m}{n}
+\SetSymbolFont{largesymbols}{sans}{OMX}{cmssex}{m}{n}
+
+\DeclareMathVersion{boldsans}
+\SetSymbolFont{operators}{boldsans}{OT1}{cmsmf}{b}{n}
+\SetSymbolFont{letters}{boldsans}{OML}{cmssm}{b}{it}
+\SetSymbolFont{symbols}{boldsans}{OMS}{cmsssy}{b}{n}
+\SetMathAlphabet{\mathit}{boldsans}{OT1}{cmssm}{b}{sl}
+\SetMathAlphabet{\mathbf}{boldsans}{OT1}{cmsssy}{bx}{n}
+\SetMathAlphabet{\mathtt}{boldsans}{OT1}{cmssex}{b}{n}
+\SetSymbolFont{largesymbols}{boldsans}{OMX}{cmssexx}{bx}{n}
+
+
+\newif\IfInSansMode
+\let\oldsf\sffamily
+\renewcommand*{\sffamily}{\oldsf\mathversion{sans}\InSansModetrue}
+\let\oldbf\bfseries
+\renewcommand*{\bfseries}{\oldbf\IfInSansMode\mathversion{boldsans}\else\mathversion{bold}\fi\relax}
+\let\oldnorm\normalfont
+\renewcommand*{\normalfont}{\oldnorm\InSansModefalse\mathversion{normal}}
+\let\oldrm\rmfamily
+\renewcommand*{\rmfamily}{\oldrm\InSansModefalse\mathversion{normal}}
 
 
 \RequirePackage{datetime}
