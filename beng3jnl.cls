@@ -51,34 +51,36 @@
 
 % \SetMathAlphabet\mathsf{normal}{OT1}{cmms}{m}{n}
 % \RequirePackage{sansmath}
-\DeclareMathVersion{sans}
-\SetSymbolFont{operators}{sans}{OT1}{cmsmf}{m}{n}
-\SetSymbolFont{letters}{sans}{OML}{cmssm}{m}{it}
-\SetSymbolFont{symbols}{sans}{OMS}{cmsssy}{m}{n}
-\SetMathAlphabet{\mathit}{sans}{OT1}{cmssm}{m}{sl}
-\SetMathAlphabet{\mathbf}{sans}{OT1}{cmsssy}{bx}{n}
-\SetMathAlphabet{\mathtt}{sans}{OT1}{cmssex}{m}{n}
-\SetSymbolFont{largesymbols}{sans}{OMX}{cmssex}{m}{n}
-
-\DeclareMathVersion{boldsans}
-\SetSymbolFont{operators}{boldsans}{OT1}{cmsmf}{b}{n}
-\SetSymbolFont{letters}{boldsans}{OML}{cmssm}{b}{it}
-\SetSymbolFont{symbols}{boldsans}{OMS}{cmsssy}{b}{n}
-\SetMathAlphabet{\mathit}{boldsans}{OT1}{cmssm}{b}{sl}
-\SetMathAlphabet{\mathbf}{boldsans}{OT1}{cmsssy}{bx}{n}
-\SetMathAlphabet{\mathtt}{boldsans}{OT1}{cmssex}{b}{n}
-\SetSymbolFont{largesymbols}{boldsans}{OMX}{cmssexx}{bx}{n}
 
 
-\newif\IfInSansMode
-\let\oldsf\sffamily
-\renewcommand*{\sffamily}{\oldsf\mathversion{sans}\InSansModetrue}
-\let\oldbf\bfseries
-\renewcommand*{\bfseries}{\oldbf\IfInSansMode\mathversion{boldsans}\else\mathversion{bold}\fi\relax}
-\let\oldnorm\normalfont
-\renewcommand*{\normalfont}{\oldnorm\InSansModefalse\mathversion{normal}}
-\let\oldrm\rmfamily
-\renewcommand*{\rmfamily}{\oldrm\InSansModefalse\mathversion{normal}}
+
+% \DeclareMathVersion{sans}
+% \SetSymbolFont{operators}{sans}{OT1}{cmsmf}{m}{n}
+% \SetSymbolFont{letters}{sans}{OML}{cmssm}{m}{it}
+% \SetSymbolFont{symbols}{sans}{OMS}{cmsssy}{m}{n}
+% \SetMathAlphabet{\mathit}{sans}{OT1}{cmssm}{m}{sl}
+% \SetMathAlphabet{\mathbf}{sans}{OT1}{cmsssy}{bx}{n}
+% \SetMathAlphabet{\mathtt}{sans}{OT1}{cmssex}{m}{n}
+% \SetSymbolFont{largesymbols}{sans}{OMX}{cmssex}{m}{n}
+
+% \DeclareMathVersion{boldsans}
+% \SetSymbolFont{operators}{boldsans}{OT1}{cmsmf}{b}{n}
+% \SetSymbolFont{letters}{boldsans}{OML}{cmssm}{b}{it}
+% \SetSymbolFont{symbols}{boldsans}{OMS}{cmsssy}{b}{n}
+% \SetMathAlphabet{\mathit}{boldsans}{OT1}{cmssm}{b}{sl}
+% \SetMathAlphabet{\mathbf}{boldsans}{OT1}{cmsssy}{bx}{n}
+% \SetMathAlphabet{\mathtt}{boldsans}{OT1}{cmssex}{b}{n}
+% \SetSymbolFont{largesymbols}{boldsans}{OMX}{cmssexx}{bx}{n}
+
+% \newif\IfInSansMode
+% \let\oldsf\sffamily
+% \renewcommand*{\sffamily}{\oldsf\mathversion{sans}\InSansModetrue}
+% \let\oldbf\bfseries
+% \renewcommand*{\bfseries}{\oldbf\IfInSansMode\mathversion{boldsans}\else\mathversion{bold}\fi\relax}
+% \let\oldnorm\normalfont
+% \renewcommand*{\normalfont}{\oldnorm\InSansModefalse\mathversion{normal}}
+% \let\oldrm\rmfamily
+% \renewcommand*{\rmfamily}{\oldrm\InSansModefalse\mathversion{normal}}
 
 
 \RequirePackage{datetime}
@@ -314,20 +316,20 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 % Set environment for abstract content and styling
 \newcommand{\abscontent}{%
 \ifthenelse{\boolean{displaylineno}}{\linenumbers}{}
-%\begin{minipage}[t]{453pt}
-%% v1.6: add line numbers toggle
-%\ifthenelse{\boolean{displaylineno}}{\internallinenumbers}{}
-%{\color{black50}\rule{\linewidth}{0.5pt}}
-%\vskip9pt%
-%{\absfont\bfseries\color{color4} SUMMARY} \absfont\theabstract%
+% \begin{minipage}[t]{453pt}
+% % v1.6: add line numbers toggle
+% \ifthenelse{\boolean{displaylineno}}{\internallinenumbers}{}
+% {\color{black50}\rule{\linewidth}{0.5pt}}
+% \vskip9pt%
+% {\absfont\bfseries\color{color4} SUMMARY} \absfont\theabstract%
 {\section{SUMMARY}} \absfont\theabstract%
-%\vskip1pt%
-%{\color{black50}\rule{\linewidth}{0.5pt}}
-%\end{minipage}\hspace{15pt}
-%\begin{minipage}[t]{72pt}
-%\vskip18.3pt%
-%{\keywordstitlefont\bfseries\keywordname} \\ \keywordsfont \@keywords%
-%\end{minipage}
+% \vskip1pt%
+% {\color{black50}\rule{\linewidth}{0.5pt}}
+% \end{minipage}\hspace{15pt}
+%  \begin{minipage}[t]{72pt}
+%  \vskip18.3pt%
+{\keywordstitlefont\bfseries\keywordname}\keywordsfont \@keywords%
+%  \end{minipage}
 }%
 
 % Custom title page
@@ -347,7 +349,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 {%
 \abscontent
 }%
-\vskip25pt%
+% \vskip25pt%
 }%
 
 %% v1.6: add line numbers toggle
