@@ -6,8 +6,10 @@
 %
 % Produced by Overleaf (www.overleaf.com)
 %
+% modified bh 2020
+
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{beng3jnl}[2019/12/10 v1.7]
+\ProvidesClass{styles/modern_article}[2019/12/10 v1.7]
 
 %% v1.6: add line numbers toggle
 \RequirePackage{xifthen}
@@ -26,6 +28,14 @@
 \RequirePackage[english]{babel}
 \RequirePackage{amsmath,amsfonts,amssymb}
 \RequirePackage{siunitx} 
+\sisetup{
+detect-family = true,
+detect-inline-family = math,
+detect-weight = true,
+detect-inline-weight = math,
+detect-shape = true,
+detect-all = true
+}
 \RequirePackage{mathpazo}
 \RequirePackage[scaled]{helvet}
 \RequirePackage[T1]{fontenc}
@@ -33,6 +43,7 @@
 %\RequirePackage[colorlinks=true, allcolors=black]{hyperref}
 \RequirePackage[colorlinks=true, citecolor=color4, linkcolor=color4, urlcolor=color4]{hyperref}
 \RequirePackage{pifont}
+\RequirePackage{enumitem}
 %% v1.6: add line numbers toggle
 \RequirePackage[running]{lineno}
 % \RequirePackage[switch]{lineno} % for two column
@@ -423,10 +434,12 @@ Manuscript compiled: \today%
 \setlength{\TPVertModule}{1pt}
 \textblockorigin{0pt}{0pt} % start everything near the top-left corner
 
-\DeclareCaptionLabelFormat{F}{Figure #2:}
-\DeclareCaptionLabelFormat{S}{Figure S#2:}
-% Use once at the start of a section to apply to all onwards, or within fig env:
-%   \captionsetup{labelformat=F}
+%% following moved to .sty file
+% \DeclareCaptionLabelFormat{F}{Figure #2 --}
+% \DeclareCaptionLabelFormat{S}{Figure S#2 --}
+% \DeclareCaptionLabelFormat{M}{Movie #2 --}
+% % Use once at the start of a section to apply to all following figs, or within fig env:
+% % %  \captionsetup{labelformat=F}
 
 \AtBeginDocument{\sffamily\linespread{1.2}\fontsize{10}{12}}
 \AtBeginEnvironment{figure*}{

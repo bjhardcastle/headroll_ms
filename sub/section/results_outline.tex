@@ -1,0 +1,114 @@
+% \documentclass[onecolumn,lineno]{beng3jnl}
+\documentclass[../../main.tex]{subfiles}
+% \articletype{ben} 
+% for twocolumn option:
+% set \RequirePackage[switch]{lineno} in .cls file
+
+\begin{document}
+
+% \section{OUTLINE}
+
+% \section{Introduction}
+% Previous work on roll gaze stabilization in blowflies (method, sensory systems involved, performance), reasons for a comparative approach with these species (differing flight behaviours, VS cell morphology differences imply roll detected differently so implementation of stabilization reflexes may also vary, lack of ocelli in horseflies makes interesting edge case)
+
+\section{Results}
+
+\begin{enumerate}
+
+    \item Chirp-sine experiments (\figchirp{}) qualitatively demonstrate that hoverfly (\ea) gaze stabilization performance is not a linear function of frequency ie. head roll amplitude does not increase with the frequency of thorax oscillation, in contrast with blowfly (\cv) and horsefly (\tb) whose head roll amplitudes become progressively larger as frequency increases.
+
+    \item To verify that this effect was not somehow caused by the chirp stimulus, and to analyse the effect of frequency/speed in greater detail, we carried out experiments with constant-frequency sinusoidal stimuli (\figcycles{}):
+    \begin{enumerate}
+        \item[-]         
+        At high freq. (20Hz) \ea{} roll amplitude is much reduced compared to the other species, but shifted in phase by around \ang{90}.
+        
+    \end{enumerate}
+
+
+    \item 
+    Is the reduction in amplitude because the visual/mechanosensory inputs which contribute to the active gaze stabilization reflex in \ea{} are simply able to cope with higher speeds than \cv{} and \tb{}?
+
+    No, it appears to be a passive, mechanical property rather than an active reflex/control system:
+    
+    \begin{enumerate}
+        \item[-]  At intermediate freq. (10Hz), hoverfly head roll amplitude is actually higher than at high freq. (20Hz), and similar in amplitude to the other species. 
+    
+        \item[-]  At 10Hz, roll amplitude increased greatly when the halteres were removed in the hoverfly, but at 20Hz removing the halteres had no effect.
+        
+        \item[-]  It also isn’t plausible that the visual system (via the compound eyes, at least) is contributing at the speeds encountered at >10 Hz (assuming compound eyes/halteres are main sensory inputs and contributions of other inputs are small)
+        
+        \item[-]  Together, these suggest that there is an active, haltere-mediated control regime (visible at 10 Hz), and passive stabilization which does not involve sensory input at 20 Hz.
+        
+        
+    
+    \end{enumerate}
+    
+    \item We plot the gain and phase of head roll responses in each species (\figbode{}):
+     \begin{enumerate}
+     
+     \item[-]  These demonstrate that head roll gain drops to almost zero at 25Hz in \cv{} and \tb{}.
+    
+    \item[-]  With halteres removed, gain drops to or below zero at around 10--15Hz.
+            
+    \item[-]  In the hoverfly, gain also drops within this range, but recovers again at >15Hz. Phase lag is notably longer than in the other species.
+     \end{enumerate}
+    
+\item What do these numbers mean for head roll stabilization? Is the observed behaviour in the hoverfly actually providing effective gaze stabilization?
+
+By plotting the distribution of retinal slip-speeds (\figslip{}) and finding the peak (mode) of the distribution at each frequency (\figslipmode{}), we could examine the effectiveness of stabilization:
+  \begin{enumerate}
+     
+    %  \item[-]  As freq. increases in \cv{} and \tb{}, the mode gradually increase and approaches the point of zero net effect, ie. head speed = thorax speed at 20Hz.
+     
+    % \item[-]  Removing the halteres of \cv{} and \tb{} had a negative impact on gaze stabilization effectiveness, ie. slip speeds increased. 
+    
+    % \item[-]   At 20Hz with halteres removed, gaze stabilization effectiveness was in some cases worse than if the head had been locked to the body, ie. head speed > thorax speed.
+
+    % \item[-]  Neither of the above was found to be true in E.a., ie. gaze stabilization effectiveness does not decrease with frequency and removing haltere input had almost no effect. At freqs >15 Hz it isn’t plausible that the visual system (via the compound eyes, at least) is contributing either, indicating that the gaze stabilization observed in E.a. may not be the result of an active reflex (assuming c.e./halteres are main sensory inputs and contributions of other inputs are small).
+    
+    \item[-] We derived an estimate of the slip-speed at which motion blur would occur and compared this to the mode values found in each species.
+    
+    \item[-] \ea{} stabilization at >15Hz brings slip-speeds close to or within the range that the visual system can cope with.
+
+\end{enumerate}
+
+\item Is this behavior unique to E.a.? 
+No - we also observed it in another hoverfly species:
+\begin{enumerate}
+    \item[-] Chirp-sine experiments qualitatively demonstrate similar head motion in two other species of hoverfly, \eb{} and \et{} (\figspecies{}).
+\end{enumerate}
+
+
+\item What is different about hoverfly neck motor systems which enable this behavior? 
+
+From the experiments in these three species, we believe that that distinct states of the neck may allow active control of the head to be selectively enabled/disabled. In a certain state, the neck motor system can be ‘disengaged’ to reduce stiffness, damping, friction, and actuation from the neck muscles.:
+
+\begin{enumerate}
+\item[-] observations in \eb{} of head roll >180°, both during experiments and during periods of quiescence (\figspecies{}C, \movieepisyrphus{})
+
+\item[-] head motion which indicated loose coupling with the thorax, for example in \et{} (\figspecies{}D, \movieeristalis{})
+\end{enumerate}
+
+\item Are these passive mechanical properties of the hoverfly head and neck motor system sufficient to explain the stabilization ie. reduction in head speed relative to the thorax, that we observed? 
+
+Yes, with a simple model of the head-neck system:
+
+\begin{enumerate}
+\item[-] We qualitatively demonstrate that stabilization of the head occurs at high frequencies due to the inertia of the head, using a chirp stimulus (\figmodel{}).
+
+\item[-] In response to constant frequency sine inputs, modelled retinal slip speeds qualitatively reproduce those seen in \ea{} at high-speeds, whereby effectiveness does not decrease with frequency (\figmodelslip{}).
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage\subfile{../../sub/figs/allfigs}
+
+\end{document}
+
+
+% stim indicator in fig1?
+% should hoverfly go first in each fig (before cv/tb, rather than after)?
+% Fig 2: cut C'?
+% Fig 4 as supplement?
+% Fig 5 motion blur limit: better estimate? 200deg/s is very low!  
+% ea data is with ocelli occluded - because cv data were with ocelli occluded: what was the reason for this? should we use ocelli unoccluded data?

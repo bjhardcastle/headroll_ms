@@ -1495,8 +1495,14 @@ FUNCTION {book}
       "author and editor" editor either.or.check
     }
   if$
-  new.block 
-  format.date "year" output.check
+ new.block
+  no.blank.or.punct
+add.blank
+  format.date parenthesize
+add.blank
+  "year" output.check
+new.block
+no.blank.or.punct
   format.btitle "title" output.check
   format.bvolume output
   new.block
@@ -1510,9 +1516,8 @@ FUNCTION {book}
   if$
   format.number.series output
   format.publisher.address output
- 
   new.block
-  format.note output
+  format.doi output
 %  output.web.refs  % urlbst
   fin.entry
 }
@@ -1541,7 +1546,14 @@ FUNCTION {dictionary}
 FUNCTION {inbook}
 { output.bibitem
   format.authors "author" output.check
-  new.block
+ new.block
+  no.blank.or.punct
+add.blank
+  format.date parenthesize
+add.blank
+  "year" output.check
+new.block
+no.blank.or.punct
   chapter "chapter" output.check
   new.block
   format.in.ed.title "title" output.check
@@ -1550,12 +1562,10 @@ FUNCTION {inbook}
   new.sentence
   format.number.series output
   format.publisher.address output
-  format.date "year" output.check
-  date.block
   add.blank
   format.pages "pages" output.check
   new.block
-  format.note output
+  format.doi output
 %  output.web.refs  % urlbst
   fin.entry
 }
@@ -1565,19 +1575,24 @@ FUNCTION {incollection}
   format.authors "author" output.check
   new.block
   format.title "title" output.check
-  new.block
+ new.block
+  no.blank.or.punct
+add.blank
+  format.date parenthesize
+add.blank
+  "year" output.check
+new.block
+no.blank.or.punct
   format.in.ed.booktitle "booktitle" output.check
   format.bvolume output
   format.edition output
   new.sentence
   format.number.series output
   format.publisher.address output
-  format.date "year" output.check
-  date.block
 %  add.blank
   format.pages "pages" output.check
   new.block
-  format.note output
+  format.doi output
   fin.entry
 }
 FUNCTION {inproceedings}
@@ -1915,7 +1930,7 @@ FUNCTION {presort}
 }
 
 ITERATE {presort}
-SORT
+%SORT
 STRINGS { last.label next.extra }
 INTEGERS { last.extra.num number.label }
 FUNCTION {initialize.extra.label.stuff}
@@ -1968,7 +1983,7 @@ FUNCTION {bib.sort.order}
   'sort.key$ :=
 }
 ITERATE {bib.sort.order}
-SORT
+%SORT
 FUNCTION {begin.bib}
 { preamble$ empty$
     'skip$

@@ -1,0 +1,40 @@
+%% ################################################
+% OPTIONS
+
+% each figure on new page
+\newcommand{\np}{\ifnewpage\newpage\else\fi}
+\newif\ifnewpage
+\newpagetrue
+
+%% ################################################
+
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+
+% MAIN FIGURES (path relative to this file, not main.tex)
+\section{Figures}
+\setcounter{figure}{0}
+\captionsetup{labelformat=F}
+\subfile{chirp}
+\np\subfile{cycles}
+\np\subfile{bode}
+\np\subfile{slipspeed}
+\np\subfile{slipspeedmode}
+\np\subfile{otherspecies}
+\np\subfile{model}
+
+% SUPPLEMENTARY FIGURES
+\newpage
+\section{Supplementary information}
+
+\setcounter{figure}{0}
+\captionsetup{labelformat=S}
+\subfile{modelsuppl}
+
+% MOVIES
+\setcounter{figure}{0}
+\captionsetup{labelformat=M}
+\subfile{movies}
+
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+
+\begin{figure*}[htb!]
+\begin{minipage}[c]{\textwidth}
+\renewcommand{\familydefault}{\sfdefault}\normalfont
+
+\centering
+
+\ifshowfig
+\includegraphics[width=\textwidth]{figs/bode_fullwidth.jpg} \else \fi
+
+\captionsetup{labelformat=F}
+\caption[]{
+\label{fig:bode}
+\begin{internallinenumbers}
+\textbf{Bode plots of head roll response obtained from constant-frequency experiments}
+ \begin{enumerate}
+
+    \item (\cvicina: N~=~5--13)
+        
+    \item (\tbromius: N~=~8)
+    
+    \item Shaded box indicates high-frequency range in which gain and phase are unaffected by haltere removal. (\eaeneus: N~=~6) 
+ 
+ \end{enumerate}
+\end{internallinenumbers}
+}%
+
+
+\end{minipage}
+\end{figure*}
+
+\end{document}

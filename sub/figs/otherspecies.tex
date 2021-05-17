@@ -1,0 +1,42 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+
+\begin{figure*}[htb!]
+\begin{minipage}[c]{\textwidth}
+\renewcommand{\familydefault}{\sfdefault}\normalfont
+\centering
+
+\ifshowfig
+\includegraphics[width=\textwidth]{figs/fig4fullwidth.jpg} \else \fi
+\captionsetup{labelformat=F}
+
+\caption[]{
+\label{fig:otherspecies}
+\begin{internallinenumbers}
+\textbf{Specializations of the head-neck motor system in hoverflies may enable inertial stabilization}
+
+ \begin{enumerate}
+
+    % episyrphus chirp trace
+    \item (\ebalteatus: N~=~13)
+    
+    % eristalis chirp trace
+    \item (\etenax: N~=~1)
+    
+    % episyrphus video frame
+    \item Frame capture of \ebalteatus{} experiment showing >\ang{180} rotation of the head (see \movieepisyrphus).
+    
+    % eristalis video frame
+    \item Frame capture of \etenax{} experiment showing momentary head rotation uncorrelated with thorax oscillation (see \movieeristalis).
+ 
+ \end{enumerate}
+\end{internallinenumbers}
+}%
+
+
+\end{minipage}
+\end{figure*}
+
+\end{document}
