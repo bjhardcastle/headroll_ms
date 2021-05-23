@@ -1624,7 +1624,7 @@ new.block
   format.pages "pages" output.check
   new.block
 format.doi output
-no.blank.or.punctuation
+no.blank.or.punct
 %  output.web.refs  % urlbst
   fin.entry
 }
@@ -1643,7 +1643,7 @@ FUNCTION {manual}
   format.date "year" output.check
   % new.block       ++++ REMOVED (to get comma before note)
  format.doi output
-no.blank.or.punctuation
+no.blank.or.punct
   fin.entry
 }
 
@@ -1689,7 +1689,7 @@ format.btitle "title" output.check
   
   % new.block       ++++ REMOVED (to get comma before note)
 format.doi output
-no.blank.or.punctuation
+no.blank.or.punct
 fin.entry
 }
 

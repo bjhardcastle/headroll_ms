@@ -1,20 +1,38 @@
 \documentclass[../main.tex]{subfiles}
 
+\ifintersperse
+\renewcommand{\figwidth}{\figwidthonepointfivecol}
+\renewcommand{\figfile}{figs/fig4tight1.5col.jpg}% \renewcommand{\figcommand}{figure} % not currently used
+\interspersestyle
+\floatsetup[figure]{capposition=beside,capbesideposition={left},capbesidewidth={0.75\linewidth}, floatwidth=sidefil,objectset=centering,margins=centering
+}
+% \floatsetup[figure]
+% {style=plain,,margins=centering,
+% ,capbesideposition=left,capbesidesep=mcapwidth,
+% }
+
+\else
+\renewcommand{\figwidth}{1}
+\renewcommand{\figfile}{figs/fig4fullwidth.jpg}
+% \renewcommand{\figcommand}{figure*}
+\fi
+
+
 \begin{document}
 
 
-\begin{figure*}[htb!]
+\begin{figure*}[h]
 \begin{minipage}[c]{\textwidth}
 \renewcommand{\familydefault}{\sfdefault}\normalfont
-\centering
+\ifintersperse\else\centering\fi % less than fullwidth only 
 
 \ifshowfig
-\includegraphics[width=\textwidth]{figs/fig4fullwidth.jpg} \else \fi
+\includegraphics[width=\figwidth\textwidth]{\figfile} \else \fi
 \captionsetup{labelformat=F}
 
 \caption[]{
 \label{fig:otherspecies}
-\begin{internallinenumbers}
+\iftwocolumn\else\begin{internallinenumbers}\fi
 \textbf{Specializations of the head-neck motor system in hoverflies may enable inertial stabilization}
 
  \begin{enumerate}
@@ -32,7 +50,7 @@
     \item Frame capture of \etenax{} experiment showing momentary head rotation uncorrelated with thorax oscillation (see \movieeristalis).
  
  \end{enumerate}
-\end{internallinenumbers}
+\iftwocolumn\else\end{internallinenumbers}\fi
 }%
 
 

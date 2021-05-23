@@ -1,22 +1,31 @@
 \documentclass[../main.tex]{subfiles}
 
+\ifintersperse
+\renewcommand{\figwidth}{\figwidthonecol}
+\renewcommand{\figfile}{figs/cfs_cycles_4x3_tight1col.jpg}
+\renewcommand{\figcommand}{figure} % not currently used
+\interspersestyle
+\floatsetup[figure]{capposition=beside,capbesideposition={left}}
+\else
+\renewcommand{\figwidth}{1}
+\renewcommand{\figfile}{figs/cfs_cycles_4x3_fullwidth.jpg}
+\renewcommand{\figcommand}{figure*}
+\fi
+
 \begin{document}
-
-
 \begin{figure*}[htb!]
 \begin{minipage}[c]{\textwidth}
 \renewcommand{\familydefault}{\sfdefault}\normalfont
 
-\centering
+\ifintersperse\else\centering\fi % less than fullwidth only 
 
 \ifshowfig
-\includegraphics[width=\textwidth]{figs/cfs_cycles_4x3_fullwidth.jpg} \else \fi
+\includegraphics[width=\figwidth\linewidth]{\figfile} \else \fi
 \captionsetup{labelformat=F}
 
 \caption[]{
 \label{fig:cycles}
-\begin{internallinenumbers}
-\textbf{Individual cycles}
+\iftwocolumn\else\begin{internallinenumbers}\fi\textbf{Individual cycles}
 
 Time-series of individual cycles of head roll amplitude in response to constant-frequency sinusoidal oscillations of the thorax (gray trace). 
 (\cvicina: N~=~5--13; \tbromius: N~=~8; \eaeneus: N~=~6)
@@ -29,11 +38,9 @@ Time-series of individual cycles of head roll amplitude in response to constant-
 %     \item \textbf{C':}
  
 %  \end{enumerate}
-\end{internallinenumbers}
+
+\iftwocolumn\else\end{internallinenumbers}\fi
 }%
-
-
 \end{minipage}
 \end{figure*}
-
 \end{document}

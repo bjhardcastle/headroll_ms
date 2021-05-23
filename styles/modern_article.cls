@@ -44,9 +44,18 @@ detect-all = true
 \RequirePackage[colorlinks=true, citecolor=color4, linkcolor=color4, urlcolor=color4]{hyperref}
 \RequirePackage{pifont}
 \RequirePackage{enumitem}
+
 %% v1.6: add line numbers toggle
+\iftwocolumn
+\RequirePackage[switch]{lineno} % for two column
+
+\else
 \RequirePackage[running]{lineno}
-% \RequirePackage[switch]{lineno} % for two column
+\fi
+
+\RequirePackage{floatrow}
+% \RequirePackage{multicol}
+
 \renewcommand{\linenumberfont}{\normalfont\sffamily\tiny\color{gray}}
 
 \newcommand{\watermarkfont}{\color{black50}\normalfont\fontsize{10}{12}\selectfont}
@@ -171,7 +180,7 @@ detect-all = true
 
 % Bibliography
 \ifsupercite
-\usepackage[super,sort&compress]{natbib} \bibpunct{}{}{,}{s}{}{,}
+    \usepackage[super,sort&compress]{natbib} \bibpunct{}{}{,}{s}{}{,}
 \else
     \usepackage[nonamebreak]{natbib} \bibpunct{(}{)}{;}{author-year}{}{,}
 \fi
@@ -199,7 +208,7 @@ detect-all = true
   \let\@fs@iftopcapt\iftrue}
 % \makeatother
 
-\floatstyle{coloruled}
+% \floatstyle{coloruled}
 \restylefloat{algorithm}
 
 % Headers and footers
@@ -327,7 +336,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 % Set environment for abstract content and styling
 \newcommand{\abscontent}{%
 \ifthenelse{\boolean{displaylineno}}{\linenumbers}{}
-% \begin{minipage}[t]{453pt}
+% \begin{minipage}[t]{\linewidth}
 % % v1.6: add line numbers toggle
 % \ifthenelse{\boolean{displaylineno}}{\internallinenumbers}{}
 % {\color{black50}\rule{\linewidth}{0.5pt}}
@@ -335,12 +344,13 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 % {\absfont\bfseries\color{color4} SUMMARY} \absfont\theabstract%
 {\section{SUMMARY}} \absfont\theabstract%
 % \vskip1pt%
-% {\color{black50}\rule{\linewidth}{0.5pt}}
+{\color{gray}\rule{\linewidth}{0.5pt}}
 % \end{minipage}\hspace{15pt}
 %  \begin{minipage}[t]{72pt}
 %  \vskip18.3pt%
 {\keywordstitlefont\bfseries\keywordname}\keywordsfont \@keywords%
 %  \end{minipage}
+ \vskip27pt%
 }%
 
 % Custom title page
@@ -348,7 +358,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 \begin{adjustwidth}{0pt}{24pt}
 \begin{flushleft}
 {%
-\vskip96pt%
+\vskip56pt%
 {\raggedright \titlefont \@title\par}%
 \vskip11pt
 {\raggedright \@author\par}
@@ -360,7 +370,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 {%
 \abscontent
 }%
-% \vskip25pt%
+% \vskip20pt%
 }%
 
 %% v1.6: add line numbers toggle
@@ -435,17 +445,24 @@ Manuscript compiled: \today%
 \textblockorigin{0pt}{0pt} % start everything near the top-left corner
 
 %% following moved to .sty file
-% \DeclareCaptionLabelFormat{F}{Figure #2 --}
-% \DeclareCaptionLabelFormat{S}{Figure S#2 --}
-% \DeclareCaptionLabelFormat{M}{Movie #2 --}
+% \DeclareCaptionLabelFormat{F}{Figure #2 ---}
+% \DeclareCaptionLabelFormat{S}{Figure S#2 ---}
+% \DeclareCaptionLabelFormat{M}{Movie #2 ---}
 % % Use once at the start of a section to apply to all following figs, or within fig env:
 % % %  \captionsetup{labelformat=F}
 
 \AtBeginDocument{\sffamily\linespread{1.2}\fontsize{10}{12}}
+
+
 \AtBeginEnvironment{figure*}{
 \renewcommand{\familydefault}{\sfdefault}\normalfont\linespread{1}
 \setlist[enumerate]{itemsep=0pt,topsep=3pt,partopsep=0pt,label=\textbf{\Alph*:}}
+} % copy below (note figure* vs figure)
+\AtBeginEnvironment{figure}{
+\renewcommand{\familydefault}{\sfdefault}\normalfont\linespread{1}
+\setlist[enumerate]{itemsep=0pt,topsep=3pt,partopsep=0pt,label=\textbf{\Alph*:}}
 }
+
 
 \RequirePackage{subfiles} % Best loaded last in the preamble
 

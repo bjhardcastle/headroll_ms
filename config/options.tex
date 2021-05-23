@@ -6,6 +6,11 @@
 % % BOOLEAN OPERATORS 
 %% toggle with true / false
 
+% single column vs two column
+\newif\iftwocolumn
+% default:
+\twocolumnfalse
+
 % compile figures
 \newif\ifshowfig
 % default: 
@@ -20,3 +25,12 @@
 \newif\ifsupercite
 % default: 
 \supercitetrue
+
+% toggle sections which aren't main text
+\newif\ifdraft
+%default:
+\draftfalse
+
+\newif\ifincludedate
+%default:
+\includedatetrue

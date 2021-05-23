@@ -1,21 +1,32 @@
 \documentclass[../main.tex]{subfiles}
+\ifintersperse
+% \renewcommand{\figwidth}{1}
+\renewcommand{\figfile}{figs/bode_fullwidth.jpg}
+% \renewcommand{\figcommand}{figure} % not currently used
+\interspersestyle
+% \floatsetup[figure]{capposition=beside,capbesideposition={right}}
+
+\else
+\renewcommand{\figwidth}{1}
+\renewcommand{\figfile}{figs/bode_fullwidth.jpg}
+% \renewcommand{\figcommand}{figure*}
+\fi
 
 \begin{document}
-
-
 \begin{figure*}[htb!]
 \begin{minipage}[c]{\textwidth}
 \renewcommand{\familydefault}{\sfdefault}\normalfont
 
 \centering
+% \ifintersperse\else\centering\fi % less than fullwidth only 
 
 \ifshowfig
-\includegraphics[width=\textwidth]{figs/bode_fullwidth.jpg} \else \fi
+\includegraphics[width=\figwidth\textwidth]{\figfile} \else \fi
 
 \captionsetup{labelformat=F}
 \caption[]{
 \label{fig:bode}
-\begin{internallinenumbers}
+\iftwocolumn\else\begin{internallinenumbers}\fi
 \textbf{Bode plots of head roll response obtained from constant-frequency experiments}
  \begin{enumerate}
 
@@ -23,14 +34,13 @@
         
     \item (\tbromius: N~=~8)
     
-    \item Shaded box indicates high-frequency range in which gain and phase are unaffected by haltere removal. (\eaeneus: N~=~6) 
+    \item Gray shaded area indicates high-frequency range in which gain is unaffected by removing the halteres
+    (gain: p\num{=0.33} at 15~Hz, p~=~0.53 at 20~Hz, p~=~0.33 at 25~Hz, Wilcoxon rank-sum test, N~=~6)
+    (phase: p~<~0.005 at 15~Hz, p~=~0.041 at 20~Hz, p~=~0.47 at 25~Hz, Wilcoxon rank-sum test, N~=~6)
  
  \end{enumerate}
-\end{internallinenumbers}
+\iftwocolumn\else\end{internallinenumbers}\fi
 }%
-
-
 \end{minipage}
 \end{figure*}
-
 \end{document}

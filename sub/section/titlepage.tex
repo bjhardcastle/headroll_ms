@@ -20,7 +20,7 @@
 \affil[4]{Present address: Center for the Unknown, Champalimaud Research Foundation, Lisbon, Portugal}
 \affil[5]{Present address: ?}
 
-\keywords{ vision, motor reflex, multisensory integration, frequency analysis, biomechanics}
+\keywords{ vision, motor control, multisensory integration, frequency analysis, biomechanics}
 
 %\runningtitle{A visual pathway for polarization processing in \emph{Drosophila}} % For use in the footer 
 
@@ -46,7 +46,11 @@
 \maketitle
 
 \thispagestyle{firststyle}
-\firstpagefootnote
+
+% don't include date if we're not draft mode is off 
+\ifdraft\else\includedatefalse\fi
+\ifincludedate\firstpagefootnote\else\fi
+
 % Use the \equalcontrib command to mark authors with equal
 % contributions, using the relevant superscript numbers
 %\equalcontrib{1}
