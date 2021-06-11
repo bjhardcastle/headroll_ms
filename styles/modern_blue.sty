@@ -13,15 +13,20 @@
 \definecolor{tabledingbat}{RGB}{0,162,179} % table lead-in block
 
 \DeclareCaptionLabelFormat{F}{Figure #2.}
-\DeclareCaptionLabelFormat{S}{Figure S#2.}
-\DeclareCaptionLabelFormat{M}{Movie #2.}
+\DeclareCaptionLabelFormat{S}{Supplementary figure #2.}
+\DeclareCaptionLabelFormat{M}{Supplementary movie #2.}
 % Use once at the start of a section to apply to all following figs, or within fig env:
 %   \captionsetup{labelformat=F}
 
+% \DeclareFloatVCode{grayruleabove}%
+% {{\color{gray}\par\rule\hsize{0.5pt}\vskip4pt\par}}
+% \DeclareFloatVCode{grayrulebelow}%
+% {{\color{gray}\par\vskip4pt\rule\hsize{0.5pt}}}
+
 \DeclareFloatVCode{grayruleabove}%
-{{\color{gray}\par\rule\hsize{0.5pt}\vskip4pt\par}}
+{{\color{gray}\rule\hsize{0.5pt}}}
 \DeclareFloatVCode{grayrulebelow}%
-{{\color{gray}\par\vskip4pt\rule\hsize{0.5pt}}}
+{{\color{gray}\rule\hsize{0.5pt}}}
 
 
 \endinput

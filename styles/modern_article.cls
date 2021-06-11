@@ -27,18 +27,42 @@
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[english]{babel}
 \RequirePackage{amsmath,amsfonts,amssymb}
-\RequirePackage{siunitx} 
+\usepackage{textcomp}
+\RequirePackage{siunitx}[=v2]
 \sisetup{
 detect-family = true,
 detect-inline-family = math,
 detect-weight = true,
 detect-inline-weight = math,
 detect-shape = true,
+%  detect-display-math=true, % new
+%   detect-inline-family=math,% <== NEWLY ADDED
 detect-all = true
 }
+
+\sisetup{
+math-degree=\mbox{\!\textdegree}
+,text-degree=\!\!\textdegree
+} % \! is negative space
+\sisetup{
+math-celsius=\mbox{\!\!\textdegree}C
+,text-celsius=\!\!\textdegree{}C
+}
+% \sisetup{
+% %   text-degree=°,
+%     % math-degree=\textup{°},
+% text-degree=$^{\circ}$,
+% math-degree=\textup{^{\circ}},
+%   text-celsius=℃,
+%   math-celsius=\textup{℃},
+% }
+% \sisetup{
+% propagate-math-font = true ,
+% reset-math-version = false
+% } % only works with siunitx v3
 \RequirePackage{mathpazo}
 \RequirePackage[scaled]{helvet}
-\RequirePackage[T1]{fontenc}
+\RequirePackage[T1]{fontenc} 
 \RequirePackage{url}
 %\RequirePackage[colorlinks=true, allcolors=black]{hyperref}
 \RequirePackage[colorlinks=true, citecolor=color4, linkcolor=color4, urlcolor=color4]{hyperref}
@@ -48,7 +72,6 @@ detect-all = true
 %% v1.6: add line numbers toggle
 \iftwocolumn
 \RequirePackage[switch]{lineno} % for two column
-
 \else
 \RequirePackage[running]{lineno}
 \fi
@@ -137,7 +160,7 @@ detect-all = true
 % Copyright statement
 \RequirePackage{textcomp} % For copyright symbol styling
 % \makeatletter
-\newcommand{\copyrightstatement}{Copyright  \textcopyright{} \the\year{} by the Genetics Society of America}
+% \newcommand{\copyrightstatement}{Copyright  \textcopyright{} \the\year{} by the Genetics Society of America}
 % \makeatother
 
 % v1.4: Remove copyright statement in PDF
@@ -193,7 +216,7 @@ detect-all = true
 
 % Table style
 \arrayrulecolor{color0} % Set the color of the horizontal rules
-\renewcommand{\arraystretch}{1.5} % Increased line spacing
+\renewcommand{\arraystretch}{1.4} % Increased line spacing
 \captionsetup[table]{position=below} % Reduce spacing below caption
 \colorlet{tableheadcolor}{color1} % Set table header colour
 \newcommand{\header}{\rowcolor{tableheadcolor}} % create the command for the header
@@ -297,27 +320,35 @@ detect-all = true
   {0.5em}
   {#1}
   []
+% \titleformat{\subsubsection}[runin]
+%   {\sffamily\bfseries\itshape}
+%   {\thesubsubsection.}
+%   {0.5em}
+%   {#1}
+%   []
 \titleformat{\subsubsection}[runin]
-  {\sffamily\bfseries\itshape}
-  {\thesubsubsection.}
-  {0.5em}
-  {#1}
-  []
+{\sffamily\bfseries\color{color4}}
+{\thesubsubsection.}
+{0.5em}
+{#1}
+[]
 \titleformat{\paragraph}[runin]
   {\sffamily\small\bfseries}
   {}
   {0em}
   {#1}
 \titlespacing*{\section}{0pc}{3ex \@plus4pt \@minus3pt}{5pt}
-\titlespacing*{\subsection}{0pc}{2.5ex \@plus3pt \@minus2pt}{2pt}
-\titlespacing*{\subsubsection}{0pc}{2ex \@plus2.5pt \@minus1.5pt}{2pt}
+% \titlespacing*{\subsection}{0pc}{2.5ex \@plus3pt \@minus2pt}{2pt} %original
+\titlespacing*{\subsection}{0pc}{1.5ex \@plus2pt \@minus1pt}{-\parskip}
+% \titlespacing*{\subsubsection}{0pc}{2ex \@plus2.5pt \@minus1.5pt}{2pt} %original
+\titlespacing*{\subsubsection}{0pc}{2ex \@plus2.5pt \@minus1.5pt}{4pt}
 \titlespacing*{\paragraph}{0pc}{1.5ex \@plus2pt \@minus1pt}{12pt}
 
 % Article meta data additional fields
 \newcommand{\runningauthor}[1]{\def\@runningauthor{#1}}
 %% Backward compatibility
 \newcommand{\correspondingauthor}[1]{\runningauthor{#1}}
-\newcommand{\keywords}[1]{\def\@keywords{#1}}
+\newcommand{\keywords}[1]{\def\@keywords{ #1}}
 \newcommand{\runningtitle}[1]{\def\@runningtitle{#1}}
 
 \newcommand{\keywordname}{KEYWORDS} % Defines the keywords heading name

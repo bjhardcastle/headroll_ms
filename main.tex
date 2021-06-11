@@ -1,12 +1,12 @@
 %% ################################################
 \input{config/options}
-\drafttrue
-\supercitetrue
-\interspersetrue
-\twocolumntrue
+\draftfalse         % hide title page, acknowledgments, contributions etc (or show)
+\supercitetrue    % nature style superscript citations (or author-year)
+\interspersetrue  % figures interspersed in text (or all at end of doc) 
+\twocolumntrue     % text in two columns with figures trimmed (or one column with fullwidth figs)
 
 \iftwocolumn % figs are interspersed
-\documentclass[twocolumn,lineno]{styles/modern_article} 
+\documentclass[twocolumn,lineno]{styles/modern_article}
 \else\documentclass[onecolumn,lineno]{styles/modern_article}
 \fi
 
@@ -17,16 +17,17 @@
 \ifdraft\else\subfile{sub/section/titlepage}\fi
 % % start line numbers after firstpage material
 \linenumbers
-% \SI{0}{\degree.s^{-1}}
+
 %% ################################################
 %% ################################################
 % % Intro
-% \section{Introduction}
-%Previous work on roll gaze stabilization in blowflies (method, sensory systems involved, performance), reasons for a comparative approach with these species (differing flight behaviors, VS cell morphology differences imply roll detected differently so implementation of stabilization reflexes may also vary, lack of ocelli in horseflies makes interesting edge case)
-% curious to see if gaze stab perfrmnce showed species- or family- specific adaptations
-% - or
-% whether gaze stabilization is always an active process
+\subfile{intro}
 %% ################################################
+%% ################################################
+% FIGURE
+\ifintersperse\subfile{sub/figs/chirp}\else\fi
+%% ################################################
+
 %% ################################################
 \section{Results}
 %% ################################################
@@ -34,29 +35,17 @@
 
 To evaluate gaze stabilization performance across species, we used a tethered-flight paradigm and induced oscillations of the thorax around the longitudinal (roll) axis of the animal (\figchirp{A} left).
 Experiments were captured on a high-speed camera, and the roll angles of the head and thorax were measured relative to the vertical axis in each frame (\figchirp{A} right).
-We applied a sinusoidal chirp stimulus which varied the oscillation frequency of the thorax over time: first increasing linearly from 0 to 25~Hz in 5~s, then decreasing again from 25 to 0~Hz in 5~s.
-%% ################################################
-% FIGURE
-\ifintersperse\subfile{sub/figs/chirp}\else\fi
-%% ################################################
+We applied a \ang{30} amplitude sinusoidal chirp stimulus which varied the oscillation frequency of the thorax over time: first increasing linearly from 0 to 20~Hz in 5~s, then decreasing again from 20 to 0~Hz in 5~s.
+
 At low frequencies, the gaze stabilization reflex in each species is effective at reducing the motion of the head compared to the motion of the thorax (\figchirp{B--D}).
 But as frequency increases, the rotational speeds exceed the operating range of the sensory systems contributing to the stabilization reflex and the amplitude of head roll motion becomes progressively larger.
 For the blowfly, \cv{}, head roll amplitude continued to grow until the thorax oscillations slowed down at the mid-point of the experiment (\figchirp{B}).
 The same occurred for the horsefly, \tb{}, where head roll approached the \ang{\pm30} motion of the thorax, indicating an almost completely ineffectual stabilization reflex (\figchirp{C}).
 
-This negative relationship between frequency and gaze stabilization performance has previously been observed in flies \citep{Hengstenberg1986-tl,Schwyn2011-xh}, as well as in other animals \citep{Viollet2013-wh}. % add more
+This negative relationship between frequency and gaze stabilization performance has previously been observed in flies \citep{Hengstenberg1986-tl,Schwyn2011-xh}, as well as in other animals \citep{Viollet2013-wh,Windsor2017-vu}. % add more
 Although it appears to be a common property across taxa---a consequence of the limited operating range of an animal's visual and mechanosensory systems---the gaze stabilization performance of the hoverfly, \ea{}, is not strictly described by this relationship.
 At the highest frequencies, the hoverfly's head roll amplitude is smaller than at intermediate frequencies (\figchirp{D}).
 It is also much reduced compared to the blowfly and horsefly.
-
-% Previous studies using a similar setup demonstrated that in response to sinusoidal oscillations of its thorax, the blowfly \cv{} makes counter-directional roll rotations of its head to maintain an upright orientation, thus stabilizing its gaze \citep{Hengstenberg1986-tl,Schwyn2011-xh}.
-% Here, we observed the same behavior in response to a sinusoidal chirp stimulus, which varied in oscillation frequency over time (\figchirp{}B, top). Initially, at low frequencies, compensatory head movements acted to reduce the amplitude of rotation by around 50\% (orange trace) compared to the thorax (gray trace).
-% Perfect stabilization would appear in this plot as a flat line at \ang{0}, while no stabilization effort would result in the head angle following the thorax angle, oscillating at \ang{\pm30}. % This sentence repeated in fig caption
-% As the oscillation frequency increased toward the maximum at the midpoint of the experiment (5~s), the amplitude of head roll rotations grew progressively larger for \cvicina{}, indicating a decrease in gaze stabilization performance.
-% This negative relationship between frequency and performance is congruous with findings from previous studies, and is a consequence of the limited dynamic range of the visual and mechanosensory systems that contribute to the gaze stabilization reflex \citep{Hengstenberg1991-oq}.
-% We observed the same relationship in the horsefly \tb{} (\figchirp{}B, middle). At low frequencies, head roll amplitude was small, but quickly increased with frequency, almost matching the \ang{\pm30} oscillations of the thorax at the midpoint of the experiment.
-% In marked contrast to these two species, the hoverfly \ea{} showed a much lower head roll amplitude at the midpoint of the experiment (\figchirp{}B, bottom).
-% Over the course of the experiment, hoverfly head roll decreased in amplitude as oscillation frequency increased, indicating improved gaze stabilization performance at high speeds versus low speeds.
 
 To confirm that this effect was not caused by the time-varying frequency sweep contained within the chirp stimulus, we performed similar experiments using constant-frequency stimuli. Again, we observed that head roll amplitude grew larger with frequency for the blowfly and horsefly (\figcycles{A,B}).
 For the hoverfly, head roll amplitude grew from an average of \ang{\pm8} at 1~Hz to \ang{\pm18} at 10~Hz---a similar increase to the other species (\figcycles{C}).
@@ -65,41 +54,43 @@ However, as in the chirp experiment, head roll amplitude then became smaller aga
 % FIG
 \ifintersperse\subfile{sub/figs/cycles}\else\fi
 %% ################################################
-
 %% ################################################
-\subsection{High-speed stabilization in hoverflies does not require haltere input}
-% A number of visual and mechanosensory inputs contribute to the active gaze stabilization reflex in flies.
-At high speeds, the predominant sensory input to gaze stabilization in the blowfly is from the halteres \citep{Hengstenberg1991-oq}, a pair of appendages located on the thorax which detect angular acceleration \citep{Sandeman1980-pv,Nalbach1993-nb,Nalbach1994-ra}.
-Are hoverfly halteres simply tuned to detect higher frequency oscillations than those of the blowfly and horsefly?
-When we repeated the previous experiment in the hoverfly \eaeneus{} after removing the halteres, head roll motion at the intermediate 10~Hz frequency was increased greatly compared to the intact response (\figcycles{C,C'} center).
-Indeed, head roll oscillations became larger than those of the thorax, consistent with a framework in which sensory input from the halteres is crucial for effective gaze stabilization.
-Contrary to this notion, however, increasing the frequency to 20~Hz with the halteres removed elicited a more effective stabilization of the head: compared to the intact condition, haltere removal had no discernible effect on either the amplitude or the phase of head roll motion (\figcycles{C,C'} right). 
-
-Frequency response plots for each animal illustrate the differences in gaze stabilization behavior (\figbode{A--C}). 
-Gain---a proxy for performance---falls to around zero at 25~Hz in the response of the intact blowfly, and at 10~Hz with its halteres removed (\figbode{A}). 
-For the horsefly, zero gain occurs at approximately the same frequencies as for the blowfly (\figbode{B}). A large negative gain is also observed at \SI{>15}{Hz}, which may be interpreted as head roll motion being increased by the gaze stabilization system at high speeds, rather than reduced.
 %% ################################################
 % FIG
 \ifintersperse\subfile{sub/figs/bode}\else\fi
 %% ################################################
-For the hoverfly, gain does not fall to zero with the halteres intact (\figbode{C}): the negative trend with frequency is clearly reversed between 3~Hz and 6~Hz. 
-With its halteres removed, only frequencies \SI{<15}{\Hz} are impacted: at 10, 15 and 25~Hz, we found no significant difference in gain versus the intact condition (\figbode{C} gray shaded area). 
-At \SI{0.3}{\Hz} and below, we noted that the low speed oscillations often did not elicit a stabilization effort in the hoverfly, resulting in gains below 0.5 in both conditions. 
+\subsection{High-speed stabilization in hoverflies does not require haltere input}
+% A number of visual and mechanosensory inputs contribute to the active gaze stabilization reflex in flies.
+At high speeds, the predominant sensory input to gaze stabilization in the blowfly is provided by the halteres \citep{Hengstenberg1991-oq}, a pair of appendages located on the thorax which sense angular acceleration \citep{Sandeman1980-pv,Nalbach1993-nb,Nalbach1994-ra}.
+Are hoverfly halteres simply tuned to detect higher frequency oscillations than those of the blowfly and horsefly?
+When we repeated the previous experiment in the hoverfly \eaeneus{} after removing the halteres, head roll motion at the intermediate 10~Hz frequency was increased greatly compared to the intact response (\figcycles{C,C'} center).
+Indeed, head roll oscillations became larger than those of the thorax, consistent with a framework in which sensory input from the halteres is crucial for effective gaze stabilization \citep{Schwyn2011-xh}.
+Contrary to this notion, however, increasing the frequency to 20~Hz with the halteres removed elicited a more effective stabilization of the head: compared to the intact condition, haltere removal had no discernible effect on either the amplitude or the phase of head roll motion (\figcycles{C,C'} right).
+
+Frequency response plots for each animal illustrate the differences in gaze stabilization behavior (\figbode{A--C}).
+Gain---a proxy for performance---falls to around zero at 25~Hz in the response of the intact blowfly, and at 10~Hz with its halteres removed (\figbode{A}).
+For the horsefly, zero gain occurs at approximately the same frequencies as for the blowfly (\figbode{B}). A large negative gain is also observed at \SI{>15}{Hz}, which may be interpreted as head roll motion being increased by the gaze stabilization system at high speeds, rather than reduced.
+% %% ################################################
+% % FIG
+% \ifintersperse\subfile{sub/figs/bode}\else\fi
+% %% ################################################
+For the hoverfly, gain does not fall to zero with the halteres intact (\figbode{C}): the negative trend with frequency is clearly reversed between 3~Hz and 6~Hz.
+With its halteres removed, only frequencies \SI{<15}{\Hz} are impacted: at 10, 15 and 25~Hz, we found no significant difference in gain versus the intact condition (\figbode{C} gray shaded area).
+At \SI{0.3}{\Hz} and below, we noted that the low speed oscillations often did not elicit a stabilization effort in the hoverfly, resulting in gains below 0.5 in both conditions.
 
 Two different gaze stabilization behaviors are thus evident in the hoverfly frequency response: a lower-speed regime which requires mechanosensory input from the halteres and a higher-speed regime which operates independently of the halteres.
-Is it possible that other sensory inputs are contributing to this higher-speed regime? 
-If the head is sufficiently stabilized, the speeds of visual motion may be within the operating range of the compound eyes---one of the key benefits of a stabilization reflex---which would allow them to contribute to the reflex itself, as they likely do at lower speeds (see gain at 1~Hz and 3~Hz with halteres removed, \figbode{C}). However, the motion applied to the thorax at 25~Hz exceeds \ang{5000}/s, and it is implausible that the visual system alone is responsible for the stabilization observed. 
+Is it possible that other sensory inputs are contributing to this higher-speed regime?
+If the head is sufficiently stabilized, the speeds of visual motion may be within the operating range of the compound eyes---one of the key benefits of a stabilization reflex---which would allow them to contribute to the reflex itself, as they likely do at lower speeds (see gain at 1~Hz and 3~Hz with halteres removed, \figbode{C}). However, the motion applied to the thorax at 25~Hz exceeds \SI{5000}{\degree\per\second}, and it is implausible that the visual system alone is responsible for the stabilization observed.
 % contribution of other inputs expected to be small,
 
-The phase lag (delay) calculated for the hoverfly head response was considerably longer than for the other flies (\figbode{A'--C'}, \figcycles{C}). Combined with a gain close to unity, a long phase lag could in theory cause the stabilization system to increase the motion of the head, rather than reduce it. 
+The phase lag (delay) calculated for the hoverfly head response was considerably longer than for the other flies (\figbode{A'--C'}, \figcycles{C}). Combined with a gain close to unity, a long phase lag could in theory cause the stabilization system to increase the motion of the head, rather than reduce it.
 We therefore asked how effective hoverfly gaze stabilization is at reducing head motion to speeds which are within the operating range of the compound eyes.
 %  appears to be a passive, mechanical property rather than an active reflex/control system
-
 %% ################################################
 \subsection{Gaze stabilization is effective over a wider dynamic range in hoverflies than in other flies}
 
-At each frequency tested, we found the probability distribution of retinal slip-speed experienced by each fly, ie. the speed of visual motion across the eyes (\figslip{A--C}).
-For each distribution we also marked the slip-speed that would typically be experienced if no stabilization effort were made (slip-speed = thorax speed). 
+At each frequency tested, we found the probability distribution of retinal slip-speeds experienced by each fly, ie. the speed of visual motion across the eyes (\figslip{A--C}).
+For each distribution we also marked the slip-speed that would typically be experienced if no stabilization effort were made (slip-speed = thorax speed).
 %% ################################################
 % FIG
 \ifintersperse\subfile{sub/figs/slipspeed}\else\fi
@@ -108,71 +99,72 @@ For each distribution we also marked the slip-speed that would typically be expe
 % FIG
 \ifintersperse\subfile{sub/figs/slipspeedmode}\else\fi
 %% ################################################
-As expected for the blowfly and horsefly, the peak (mode) of each distribution shifts progressively further towards higher slip-speeds with increasing frequency, and with the removal of the halteres (\figslip{A,B}, \figslipmode{A,B}).
-Based on the compound eye geometry and photoreceptor response characteristics for the blowfly, we estimated the slip-speed at which motion blur would begin to degrade spatial information---an approximate speed limit for effective stabilization, between 300--\ang{600}/s (see Materials and Methods).
-The blowfly and horsefly both pass this limit, and are far beyond it at 15~Hz, or 10~Hz with their halteres removed (\figslipmode{A,B}), while slip-speed in the hoverfly plateaus at around the limit for the intact animal (\figslipmode{C}). With the halteres removed, the mode of the slip-speed distribution exceeds \ang{1000}/s in the hoverfly, but is brought under the limit again at higher frequencies. 
-From this, we conclude that gaze stabilization is effective across a wider dynamic range than the other two species, and likely reduces head motion to be within, or close to, a range in which visual information is relatively unaffected by motion blur. 
+As expected for the blowfly and horsefly, the peak (mode) of each distribution shifts progressively further towards higher slip-speeds with increasing stimulus frequency, and with the removal of the halteres (\figslip{A,B}, \figslipmode{A,B}).
+Based on the compound eye geometry and photoreceptor response characteristics for the blowfly, we estimated the slip-speed at which motion blur would begin to degrade spatial information to be between 200--\SI{400}{\degree\per\second} (see Materials and Methods).
+The blowfly and horsefly both pass this limit, and are far beyond it at 15~Hz, or 10~Hz with their halteres removed (\figslipmode{A,B}), while slip-speed in the hoverfly plateaus at around the limit for the intact animal (\figslipmode{C}). With the halteres removed, the mode of the slip-speed distribution exceeds \SI{1000}{\degree\per\second} in the hoverfly, but is brought under the limit again at higher frequencies.
+We conclude that gaze stabilization is effective across a wider dynamic range than in the other two species, and likely reduces head motion to be within, or close to, a range in which visual information is relatively unaffected by motion blur.
 %% ################################################
 \subsection{Hoverfly neck anatomy may facilitate stabilization through inertial damping}
 To answer the question of how the high-speed gaze stabilization in \ea{} may function, we turned to other species of hoverfly.
 In two other members of the \textit{Syrphidae} family, the marmalade fly, \eb{}, and the common drone fly, \et{}, we found a qualitatively similar reduction in head roll amplitude at high frequencies (\figspecies{A,B}).
+
+During these experiments, we observed a number of intriguing features of head roll behavior which suggest specializations of the hoverfly neck motor system. First, rotations of the head which appeared to occur spontaneously were seen during forced oscillations (\figspecies{B} arrowheads) and in periods of quiescence before and after trials. In \eb{}, these rotations were often extreme, completely inverting the head relative to the thorax (\figspecies{C}).
+Upon completing the rotation, the head did not appear to be under active control, but rebounded as if on a loose joint, with very low stiffness (\movieepisyrphus).
+As a result, the head occasionally remained in a horizontal orientation while the thorax continued to oscillate for multiple cycles (\figspecies{B,D} arrowheads, \movieeristalis).
+% Hence, movements of the head were at times uncorrelated with the rotation of the thorax; the apparent torsional stiffness of the neck was at times low and head movements possibly not under the control of the neck muscles; and flexibility in the head-neck joint can allow for large rotations of the head.
+Hence, movements of the head were at times uncorrelated with the rotation of the thorax. We also observed the torsional stiffness of the neck to be low and head movements were often not driven by the neck muscles. The resulting flexibility of the head-neck joint under such conditions allowed for large rotations of the head.
+Based on these observations, we propose that specializations in the anatomy of the hoverfly neck motor system may selectively disable active control of head rotation, allowing mechanical forces acting on the head to passively influence its motion.
+In this state, it is possible that the inertia of the head could damp forced rotations of the thorax and stabilize the default orientation of the head.
+% head not correlated with thorax
+% head low stiffness/damping
 %% ################################################
 % FIG
 \ifintersperse\subfile{sub/figs/otherspecies}\else\fi
 %% ################################################
-During these experiments, we observed a number of intriguing features of head roll behavior which suggest specializations of the hoverfly neck motor system. First, spontaneous rotations of the head, which appeared to occur spontaneously, were seen during forced oscillations (\figspecies{B} arrowheads *ADD*) and in periods of quiescence before and after trials. In \eb{}, these rotations were often extreme, completely inverting the head relative to the thorax (\figspecies{C}). 
-Upon completing the rotation, the head did not appear to be under active control, but rebounded as if.. *** (\movieepisyrphus)
-Further to this, periods of 'wobble' in the head, and periods of the head remaining in a horizontal orientation while the thorax continued to oscillate (\figspecies{D}, \movieeristalis), were also observed. 
-Hence, movements of the head were often not correlated with the rotation of the thorax; the apparent stiffness and damping of the neck was at times low and possibly not under the control of the neck muscles; and large rotations of the head are possible.
-Based on these findings, we propose that specializations in the anatomy of the hoverfly neck motor system may selectively disable active control of head rotation, passively allowing mechanical forces to influence the motion of the head. 
-% head not correlated with thorax
-% head low stiffness/damping
+
 %% ################################################
-\subsection{ A head-neck model with low torsional stiffness captures high-speed hoverfly stabilization behavior}
+\subsection{A head-neck model captures high-speed hoverfly stabilization behavior} % with low torsional stuffness
+Could inertial damping explain the stabilization behavior observed in hoverflies?
+Modeling a purely passive head-neck joint system with low torsional stiffness and damping constants shows that head roll amplitude does indeed decrease with frequency in response to a chirp stimulus, resembling the behavioral response we observed in hoverflies (\figmodel{A,B}).
+
+Simulations of constant-frequency oscillations further demonstrate that at low frequencies---up to around 3~Hz---the forces on the head are insufficient for inertial damping to stabilize it, so the head follows the thorax (\figmodel{C}, \figmodelslip{A} left). Within the same range, head motion is minimized in the hoverfly \eaeneus{}  (\figslipmode{C}), apparently driven by an active gaze stabilization reflex controlled by sensory input. At 10--25~Hz, slip-speeds in the model head are reduced relative to the thorax oscillation speed through inertia (\figmodelslip{A} center, right). In this range, the modeled response approximately matches the observed hoverfly behavior, with a similar plateau in slip-speeds at around \SI{600}{\degree\per\second} (\figmodel{C}, \figslipmode{C}). This leads us to conclude that passive, inertial damping alone, with no sensory input, could provide effective gaze stabilization, provided that the stiffness of the head-neck joint is appropriately low.
 %% ################################################
 % FIG
 \ifintersperse\subfile{sub/figs/model}\else\fi
 %% ################################################
-To test whether *** 
-%% ################################################
-%% ################################################
-% \section{Discussion}
 
 %% ################################################
 %% ################################################
-\bibliography{bib/paperpilelive} % doesn't include doi fields
-
+%% Discussion
+\subfile{discussion}
+%% ################################################
+%% ################################################
+\bibliography{paperpilelive} 
 %% ################################################
 % ACKNOWLEDGMENTS, CONTRIBUTIONS
 \ifdraft\else\subfile{sub/section/end}\fi
-
 %% ################################################
 %% ################################################
 % MATERIALS AND METHODS
-\ifdraft\subfile{sub/section/methods}\else\fi
-
+\subfile{methods}
 %% ################################################
 %% ################################################
 %% FIGURES (if not interspersed)
 \ifintersperse\else
 \newpage\subfile{sub/figs/allfigs}
 \fi
-
 %% ################################################
 %% ################################################
 % SUPPLEMENTARY INFO
-
 \ifintersperse
-\newpage
+\onecolumn\newpage
 \section{Supplementary information}
 % FIG
 \setcounter{figure}{0}
 \subfile{sub/figs/modelsuppl}
-
 % MOVIES
 \setcounter{figure}{0}
 \subfile{sub/figs/movies}
-
 \else\fi
 %% ################################################
 \end{document}

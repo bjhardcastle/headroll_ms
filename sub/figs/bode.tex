@@ -1,6 +1,6 @@
 \documentclass[../main.tex]{subfiles}
 \ifintersperse
-% \renewcommand{\figwidth}{1}
+\renewcommand{\figwidth}{\figwidthtwocol}
 \renewcommand{\figfile}{figs/bode_fullwidth.jpg}
 % \renewcommand{\figcommand}{figure} % not currently used
 \interspersestyle
@@ -13,7 +13,7 @@
 \fi
 
 \begin{document}
-\begin{figure*}[htb!]
+\begin{figure*}[hbt!]
 \begin{minipage}[c]{\textwidth}
 \renewcommand{\familydefault}{\sfdefault}\normalfont
 
@@ -30,13 +30,13 @@
 \textbf{Bode plots of head roll response obtained from constant-frequency experiments}
  \begin{enumerate}
 
-    \item (\cvicina: N~=~5--13)
+    \item (\cvicina: \nval{5--13})
         
-    \item (\tbromius: N~=~8)
+    \item (\tbromius: \nval{8})
     
     \item Gray shaded area indicates high-frequency range in which gain is unaffected by removing the halteres
-    (gain: p\num{=0.33} at 15~Hz, p~=~0.53 at 20~Hz, p~=~0.33 at 25~Hz, Wilcoxon rank-sum test, N~=~6)
-    (phase: p~<~0.005 at 15~Hz, p~=~0.041 at 20~Hz, p~=~0.47 at 25~Hz, Wilcoxon rank-sum test, N~=~6)
+    (gain: \pval{0.33} at 15~Hz, \pval{0.53} at 20~Hz, \pval{0.33} at 25~Hz, Wilcoxon rank-sum test, \nval{6})
+    (phase: \pval[<]{0.005} at 15~Hz, \pval{0.041} at 20~Hz, \pval{0.47} at 25~Hz, Wilcoxon rank-sum test, \nval{6})
  
  \end{enumerate}
 \iftwocolumn\else\end{internallinenumbers}\fi
