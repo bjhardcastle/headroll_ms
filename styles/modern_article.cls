@@ -28,7 +28,7 @@
 \RequirePackage[english]{babel}
 \RequirePackage{amsmath,amsfonts,amssymb}
 \usepackage{textcomp}
-\RequirePackage{siunitx}[=v2]
+\RequirePackage{siunitx}[=v2]%[=v3]
 \sisetup{
 detect-family = true,
 detect-inline-family = math,
@@ -40,13 +40,14 @@ detect-shape = true,
 detect-all = true
 }
 
+% manual adjustment for font family used
 \sisetup{
-math-degree=\mbox{\!\textdegree}
-,text-degree=\!\!\textdegree
+math-degree=\mbox{\!\!\:\textdegree}
+,text-degree=\!\!\:\textdegree
 } % \! is negative space
 \sisetup{
-math-celsius=\mbox{\!\!\textdegree}C
-,text-celsius=\!\!\textdegree{}C
+math-celsius=\mbox{\!\!\!\:\textdegree}C
+,text-celsius=\!\!\!\:\textdegree{}C
 }
 % \sisetup{
 % %   text-degree=°,
@@ -85,10 +86,10 @@ math-celsius=\mbox{\!\!\textdegree}C
 \newcommand{\headerfont}{\normalfont\sffamily\fontsize{8}{10}\selectfont}
 \newcommand{\titlefont}{\color{color3}\normalfont\sffamily\bfseries\fontsize{21}{23}\selectfont}
 \newcommand{\datesfont}{\normalfont\sffamily\itshape\fontsize{8}{10}\selectfont}
-\renewcommand\UrlFont{\color{blue}\sffamily}
+\renewcommand\UrlFont{\color{color4}\sffamily}
 \newcommand{\absfont}{\bf\sffamily\linespread{1.2}\fontsize{10}{12}\selectfont}
 \newcommand{\keywordstitlefont}{\color{color4}\normalfont\sffamily\linespread{1.2}\fontsize{8}{10}\selectfont}
-\newcommand{\keywordsfont}{\normalfont\sffamily\linespread{1.2}\fontsize{10}{12}\selectfont}
+\newcommand{\keywordsfont}{\normalfont\sffamily\linespread{1.0}\fontsize{8}{10}\selectfont}
 \newcommand{\copyrightfont}{\normalfont\sffamily\fontsize{7}{9}\selectfont}
 \newcommand{\footerfont}{\normalfont\sffamily\fontsize{8}{10}\selectfont}
 
@@ -195,24 +196,30 @@ math-celsius=\mbox{\!\!\textdegree}C
 % Set document color scheme
 \definecolor{black50}{gray}{0.5} % 50% black for hrules
 \definecolor{color0}{RGB}{0,0,0} % Base color
-\definecolor{color1}{RGB}{246, 245, 209} % Table column heads background
-% color2 defined by the specific article type style file
-\definecolor{color3}{RGB}{0,55,123} % Article Titles
-\definecolor{color4}{RGB}{134,0,55} % Subheadings: A heads and “Abstract”
+\definecolor{color1}{RGB}{246, 245, 209} % Table column heads background% color2 defined by the specific article type style file
+% \definecolor{color3}{RGB}{0,55,123} % Article Titles
+% \definecolor{color4}{RGB}{134,0,55} % Subheadings: A heads and “Abstract”
 \definecolor{tabledingbat}{RGB}{184,108,108} % Table dingbat icon
+
+\usepackage[all]{nowidow} % prevent orphan lines (primarily for bibliography)
+
+\usepackage{cleveref} % crossref range of captions
 
 % Bibliography
 \ifsupercite
     \usepackage[super,sort&compress]{natbib} \bibpunct{}{}{,}{s}{}{,}
 \else
-    \usepackage[nonamebreak]{natbib} \bibpunct{(}{)}{;}{author-year}{}{,}
+    \usepackage[sort&compress]{natbib} \bibpunct{(}{)}{;}{author-year}{}{,} % removed option [nonamebreak] (prevents names breaking across lines)
 \fi
 \bibliographystyle{bib/modern}
 \addto{\captionsenglish}{\renewcommand{\refname}{References}}
-\setlength{\bibsep}{0.0pt}
+% \setlength{\bibsep}{4pt}
+% \def\bibfont{\small}
 %\makeatletter 
 \renewcommand\@biblabel[1]{#1.\hspace{0.2cm}} 
 %\makeatother
+
+
 
 % Table style
 \arrayrulecolor{color0} % Set the color of the horizontal rules
@@ -337,12 +344,18 @@ math-celsius=\mbox{\!\!\textdegree}C
   {}
   {0em}
   {#1}
-\titlespacing*{\section}{0pc}{3ex \@plus4pt \@minus3pt}{5pt}
+% \titlespacing*{\section}{0pc}{3ex \@plus3pt \@minus2pt}{5pt}
+% %% \titlespacing*{\subsection}{0pc}{2.5ex \@plus3pt \@minus2pt}{2pt} %original
+% \titlespacing*{\subsection}{0pc}{1.5ex \@plus2pt \@minus1pt}{-\parskip}
+% %% \titlespacing*{\subsubsection}{0pc}{2ex \@plus2.5pt \@minus1.5pt}{2pt} %original
+% \titlespacing*{\subsubsection}{0pc}{1.5ex \@plus2pt \@minus1pt}{4pt}
+% \titlespacing*{\paragraph}{0pc}{1.5ex \@plus2pt \@minus1pt}{12pt}
+\titlespacing*{\section}{0pc}{2.5ex plus 0.5ex minus 0.5ex}{4pt}
 % \titlespacing*{\subsection}{0pc}{2.5ex \@plus3pt \@minus2pt}{2pt} %original
-\titlespacing*{\subsection}{0pc}{1.5ex \@plus2pt \@minus1pt}{-\parskip}
+\titlespacing*{\subsection}{0pc}{0.5ex plus 2pt minus 1pt}{-\parskip}
 % \titlespacing*{\subsubsection}{0pc}{2ex \@plus2.5pt \@minus1.5pt}{2pt} %original
-\titlespacing*{\subsubsection}{0pc}{2ex \@plus2.5pt \@minus1.5pt}{4pt}
-\titlespacing*{\paragraph}{0pc}{1.5ex \@plus2pt \@minus1pt}{12pt}
+\titlespacing*{\subsubsection}{0pc}{2pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\paragraph}{0pc}{1.5ex \@plus2pt \@minus1pt}{4pt}
 
 % Article meta data additional fields
 \newcommand{\runningauthor}[1]{\def\@runningauthor{#1}}
@@ -367,7 +380,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 % Set environment for abstract content and styling
 \newcommand{\abscontent}{%
 \ifthenelse{\boolean{displaylineno}}{\linenumbers}{}
-% \begin{minipage}[t]{\linewidth}
+%  \begin{minipage}[t]{\linewidth}
 % % v1.6: add line numbers toggle
 % \ifthenelse{\boolean{displaylineno}}{\internallinenumbers}{}
 % {\color{black50}\rule{\linewidth}{0.5pt}}
@@ -379,7 +392,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 % \end{minipage}\hspace{15pt}
 %  \begin{minipage}[t]{72pt}
 %  \vskip18.3pt%
-{\keywordstitlefont\bfseries\keywordname}\keywordsfont \@keywords%
+{\keywordstitlefont\bfseries\keywordname}\keywordsfont \@keywords 
 %  \end{minipage}
  \vskip27pt%
 }%
@@ -389,7 +402,8 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 \begin{adjustwidth}{0pt}{24pt}
 \begin{flushleft}
 {%
-\vskip56pt%
+% \vskip56pt%
+\vskip46pt%
 {\raggedright \titlefont \@title\par}%
 \vskip11pt
 {\raggedright \@author\par}
@@ -414,6 +428,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 \RequirePackage{tabularx}
 
 \RequirePackage[flushmargin,ragged]{footmisc}
+
 
 \newlength{\myFootnoteWidth}%
 \newlength{\myFootnoteLabel}%
@@ -461,6 +476,8 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 
 \newcommand{\equalcontrib}[1]{\@authfootnote{#1}{These authors contributed equally to this work.}}
 
+\newcommand{\footnotestatement}[1]{\@authfootnote{}{#1}}
+
 \newcommand{\firstpagefootnote}{\blfootnote{\copyrightfont \ifthenelse{\boolean{displaycopyright}}{\copyrightstatement}{}\\%
 Manuscript compiled: \today%
 }}
@@ -482,8 +499,10 @@ Manuscript compiled: \today%
 % % Use once at the start of a section to apply to all following figs, or within fig env:
 % % %  \captionsetup{labelformat=F}
 
-\AtBeginDocument{\sffamily\linespread{1.2}\fontsize{10}{12}}
+\AtBeginDocument{\sffamily\linespread{1.2}\fontsize{10}{12}}% removed: \parskip=0pt
 
+\setlength{\dbltextfloatsep}{12.0pt plus 2.0pt minus 2.0pt}
+\setlength{\intextsep}{12.0pt plus 2.0pt minus 2.0pt}
 
 \AtBeginEnvironment{figure*}{
 \renewcommand{\familydefault}{\sfdefault}\normalfont\linespread{1}
@@ -493,6 +512,13 @@ Manuscript compiled: \today%
 \renewcommand{\familydefault}{\sfdefault}\normalfont\linespread{1}
 \setlist[enumerate]{itemsep=0pt,topsep=3pt,partopsep=0pt,label=\textbf{\Alph*:}}
 }
+
+%% Article meta data additional fields
+\newcommand{\additionalelement}[1]{\def\@additionalelement{#1}}
+\newcommand{\significancestatement}[1]{\def\@significancestatement{#1}}
+%% For the Significance Statement & footnote on the first page
+\RequirePackage{afterpage}
+\RequirePackage[framemethod=tikz]{mdframed}
 
 
 \RequirePackage{subfiles} % Best loaded last in the preamble

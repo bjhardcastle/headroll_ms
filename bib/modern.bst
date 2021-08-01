@@ -117,6 +117,8 @@ FUNCTION {fin.entry}
 %  newline$
 %}
 
+
+% original:
 FUNCTION {new.block}
 { output.state before.all =
     'skip$
@@ -351,6 +353,12 @@ FUNCTION {new.block.checkb}
   if$
 }
 
+FUNCTION {non.stop}
+{ duplicate$
+   "}" * add.period$
+   #-1 #1 substring$ "." =
+}
+
 FUNCTION {new.sentence.checka}
 { empty$
     'skip$
@@ -402,10 +410,10 @@ FUNCTION {bbl.etal}
 { "et~al." }
 
 FUNCTION {bbl.editors}
-{ "editors" }
+{ "ed." }
 
 FUNCTION {bbl.editor}
-{ "editor" }
+{ "ed." }
 
 FUNCTION {bbl.cartographers}
 { "cartographers" }
@@ -670,6 +678,65 @@ FUNCTION {format.names}
   } if$
 }
 
+FUNCTION {format.names.auth}
+{ 'bibinfo :=
+  duplicate$ empty$ 'skip$ {
+  "." ". " find.replace 's :=
+  "" 't :=
+  #1 'nameptr :=
+  s num.names$ 'numnames :=
+  numnames 'namesleft :=
+    { namesleft #0 > }
+    { s nameptr
+      "{vv~}{ll}{ f{}}{ jj}"
+      %% Highlight first author for eLife
+      nameptr #0 >
+        {format.name$ "\textbf{\color{black} " swap$ * "}" * }
+       % {format.name$ "{\color{black} " swap$ * "}" * }
+        {format.name$ }
+        if$
+      remove.dots
+      bibinfo bibinfo.check
+      't :=
+      nameptr #1 >
+        {
+          nameptr #20
+          #1 + =
+          numnames #20
+          > and
+            { "others" 't :=
+              #1 'namesleft := }
+            'skip$
+          if$
+          namesleft #1 >
+            { "\textbf{,} " * t * } % made bold
+            {
+             % " \textbf{and}" * % before last author - replaced comma and made bold
+             "\textbf{,}" * %  made bold
+              s nameptr "{ll}" format.name$ duplicate$ "others" =
+                { 't := }
+                { pop$ }
+              if$
+              t "others" =
+                {
+                  " " * bbl.etal *
+                }
+                { " " * t * }
+              if$
+            }
+          if$
+        }
+        't
+      if$
+      nameptr #1 + 'nameptr :=
+      namesleft #1 - 'namesleft :=
+    }
+  while$
+  } if$
+}
+
+% MODIFIED VERSION ABOVE (ALL BOLD AUTHS)
+% ORIGINAL WITH SINGLE AUTH BOLD BELOW:
 FUNCTION {format.names.auth}
 { 'bibinfo :=
   duplicate$ empty$ 'skip$ {
@@ -1287,6 +1354,29 @@ FUNCTION {format.vol.pages}
 	}
 
 
+
+
+	FUNCTION {format.in.ed.booktitle}
+
+	{ editor "editor" format.names.ed duplicate$ empty$ 'skip$
+	    { 
+         format.booktitle duplicate$ empty$ 'pop$
+		{
+		  " " *
+		  "(" *
+		  get.bbl.editor
+		  " " *
+		  * swap$
+		  * 
+ ")" *
+}
+	      if$
+	      word.in swap$ *
+	    }
+	  if$
+	}
+
+% original:
 	FUNCTION {format.in.ed.booktitle}
 	{ format.booktitle duplicate$ empty$ 'skip$
 	    {
@@ -1304,8 +1394,8 @@ FUNCTION {format.vol.pages}
 	  if$
 	}
 
-	FUNCTION {format.in.ed.title}
-	{ format.title duplicate$ empty$ 'skip$
+	FUNCTION {format.in.ed.conftitle}
+	{ format.booktitle duplicate$ empty$ 'skip$
 	    {
 	      editor "editor" format.names.ed duplicate$ empty$ 'pop$
 		{
@@ -1314,6 +1404,21 @@ FUNCTION {format.vol.pages}
 		  get.bbl.editor
 		  ". " *
 		  * swap$
+		  * }
+	      if$
+	      word.in swap$ *
+	    }
+	  if$
+	}
+	FUNCTION {format.in.ed.title}
+	{ format.title duplicate$ empty$ 'skip$
+	    { 
+editor "editor" format.names.ed duplicate$ empty$ 'pop$
+		{
+		  ", " *
+		  " " *
+		  get.bbl.editor
+		  " " *
 		  * }
 	      if$
 	      word.in swap$ *
@@ -1550,7 +1655,7 @@ FUNCTION {inbook}
   no.blank.or.punct
 add.blank
   format.date parenthesize
-add.blank
+ add.blank
   "year" output.check
 new.block
 no.blank.or.punct
@@ -1561,11 +1666,12 @@ no.blank.or.punct
   format.edition output
   new.sentence
   format.number.series output
-  format.publisher.address output
   add.blank
   format.pages "pages" output.check
   new.block
-  format.doi output
+format.publisher.address output
+    new.block
+format.doi output
 %  output.web.refs  % urlbst
   fin.entry
 }
@@ -1573,9 +1679,7 @@ no.blank.or.punct
 FUNCTION {incollection}
 { output.bibitem
   format.authors "author" output.check
-  new.block
-  format.title "title" output.check
- new.block
+    new.block
   no.blank.or.punct
 add.blank
   format.date parenthesize
@@ -1583,18 +1687,24 @@ add.blank
   "year" output.check
 new.block
 no.blank.or.punct
+%output.check
+  format.title "title" output.check
+ new.block
+%no.blank.or.punct
   format.in.ed.booktitle "booktitle" output.check
   format.bvolume output
   format.edition output
-  new.sentence
+    % format.pages "pages" output.check
+  new.block
+new.sentence
   format.number.series output
   format.publisher.address output
+new.block
 %  add.blank
-  format.pages "pages" output.check
-  new.block
   format.doi output
   fin.entry
 }
+
 FUNCTION {inproceedings}
 { output.bibitem
   format.authors "author" output.check
@@ -1608,7 +1718,7 @@ new.block
 no.blank.or.punct
   format.title "title" output.check
 new.block
-  format.in.ed.booktitle "booktitle" output.check
+  format.in.ed.conftitle "conftitle" output.check
   format.bvolume output
  % new.sentence
   format.number.series output
@@ -1619,9 +1729,9 @@ new.block
     }
   if$
  % add.blank
- format.date "year" output.check
-new.block
-  format.pages "pages" output.check
+ %format.date "year" output.check
+%new.block
+  % format.pages "pages" output.check
   new.block
 format.doi output
 no.blank.or.punct
@@ -1650,13 +1760,21 @@ no.blank.or.punct
 FUNCTION {phdthesis}
 { output.bibitem
   format.authors "author" output.check
-  new.block
+   new.block
+  no.blank.or.punct
+add.blank
+  format.date parenthesize
+ add.blank
+  "year" output.check
+new.block
+no.blank.or.punct
+new.block
   format.btitle "title" output.check
   new.block
   "PhD thesis" format.thesis.type output.nonnull
   school "school" bibinfo.warn output
 %  address "address" bibinfo.check output
-  format.date "year" output.check
+  %format.date "year" %output.check
 %  new.block
 %  format.note output
 %  output.web.refs  % urlbst

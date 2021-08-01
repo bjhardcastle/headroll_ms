@@ -13,64 +13,85 @@ Hoverflies raised in commercial colonies were also used, transported as pupae: \
 Prior to experiments, animals were kept in net cages with conspecifics.
 Individual flies were collected from their cage and cooled on ice in a vial.
 A cardboard tether was attached to the pro-thorax using beeswax. 
-The tether was oriented to give an approximately \ang{0} attitude of the body during tethered-flight.
+The tether was oriented to give an approximately \SI{0}{\degree} attitude of the body during tethered-flight.
 For experiments with the halteres removed, the shaft of the halteres was severed as close as possible to its base using sharp micro-dissection scissors.
 Normal wing-stroke, leg-tuck and head movements were verified before experiments.  
 
 \subsubsection{Experimental setup}
 Tethered animals were secured to a step-motor which was controlled by a micro-stepping driver (P808, Astrosyn).
-The resolution used was either 5000 or 3200 steps per revolution, for 0--10~Hz or 15--25~Hz oscillations, respectively.
-The driver was controlled through Matlab (R2014a, Mathworks) via a DAQ (NI-6025E, National Instruments).
+The motor step resolution used was either 5000 or 3200 steps per revolution, for 0--10~Hz or 15--25~Hz oscillations, respectively.
+The motor driver was controlled through Matlab (R2014a, Mathworks) via a DAQ (NI-6025E, National Instruments).
 A hemispherical false horizon made of black-painted plastic, 50~mm diameter, was positioned beneath the animal with the top edge close to the eye equator.
 A slightly larger diameter translucent white plastic hemisphere was positioned above the fly to form a light diffuser which encompassed the horizon (\figchirp{A}). 
 Illumination was provided by four light guides (KL 1500, Schott).
 Luminance at the position of the animal was measured to be \SI{500}{Cd.m^{-2}}.
-A small opening in the front of the horizon permitted a head-on view of the animal. 
+A small opening in the front of the horizon permitted a head-on view of the animal.
 Airflow was applied continuously during experiments to encourage flight.
 
-One of two high-speed cameras was used to record experiments: one for shorter experiments (Fastcam SA3, Photron) with a 100~mm macro lens (\textbf{model?, make?}), and one with higher storage capacity for longer experiments (Phantom v211, Vision Research) with a 180~mm macro lens (\textbf{model?}, Sigma).
-Aperture sizes were adjusted between f/3.5--5.6  depending on the length of the animal and depth-of-field required. Frame-rates up to 1200~fps were chosen according to the length of the experiment and the stimulus frequency, ensuring at least 1 frame per \ang{2} of rotation.
+One of two high-speed cameras was used to record experiments: one for shorter experiments (Fastcam SA3, Photron) with a 100~mm macro lens (Zeiss), and one with higher storage capacity for longer experiments (Phantom v211, Vision Research) with a 180~mm macro lens (Sigma).
+Aperture sizes were adjusted between $f$/3.5--5.6  depending on the length of the animal and depth-of-field required. Frame-rates up to 1200~fps were chosen according to the length of the experiment and the stimulus frequency, ensuring at least 1 frame per \ang{2} of rotation.
 
 \subsubsection{Stimulus protocol}
 The chirp stimulus time-series was defined as:
+\begin{linenomath*}%keep linenumbers either side, and in equation
 \begin{equation*}
-x(t)=sin(2\pi f_0t+\pi r t^2)\hbox{,}
+    x(t)=sin(2\pi f_0t+\pi r t^2)\hbox{,}
 \end{equation*}
+\end{linenomath*}
 where $f_0$ is the initial frequency, $t$ is the time vector, and $r$ is the chirp rate---the rate of change in frequency---over the time interval, $T$: 
+\begin{linenomath*}%keep linenumbers either side, and in equation
 \begin{equation*}
-r=(f_{max}-f_0)/T
+    r=(f_{max}-f_0)/T
 \end{equation*}
+\end{linenomath*}
 A positive and a negative chirp rate were used within each experiment:
+\begin{linenomath*}%keep linenumbers either side, and in equation
 \begin{equation*}
   r(t)=\begin{cases}
     +\text{4}\hbox{,} & \text{for $t\leq$~5 s}\\
     -\text{4}\hbox{,} & \text{for $t>$~5 s}
   \end{cases}
 \end{equation*}
+\end{linenomath*}
 with a maximum frequency of \SI{20}{Hz}.
 Experiments using constant-frequency stimuli varied in length and number of cycles, from 3~cycles at 0.06~Hz to 250~cycles at 25~Hz. 
-Experiments using 15--25~Hz stimuli required an initial ramp in amplitude to overcome the inertia of the step motor: the amplitude reached \ang{\pm30} after 2~s and 10~s of subsequent cycles were analyzed per experiment.
+Experiments using 15--25~Hz stimuli required an initial ramp in amplitude to overcome the inertia of the step motor: the amplitude reached \SI{\pm30}{\degree} within 2~s, and 10~s of subsequent cycles were analyzed per experiment.
 
 \subsubsection{Video analysis}
 Recorded experiments were analyzed automatically to extract the roll angles of the head and the cardboard tether in each video frame. 
 Analysis was carried out in Labview (v2013, National Instruments) using a modified version of a previously-developed custom template-matching method \citep{Parsons2008-bs}. 
 Only experiments in which the animal flew continuously for all stimulus cycles were analyzed.
 
-\subsubsection{Motion blur limit}
-The retinal slip speed at which motion blur occurs was approximated from a rule-of-thumb of one photoreceptor acceptance angle per response time \citep{Land2012-bu}. With an estimated acceptance angle of 2--\ang{4} and an estimated response time of 10~ms, motion blur would be expected to degrade visual information at slip speeds around 200--\SI{400}{\degree\per\second} and higher.\textbf{ (back up these figures with citations)}
+\subsubsection{Maximum stimulus velocity}
+For constant-frequency sinusoidal oscillations, the angular velocity of the stimulus varied throughout each cycle. For plots of slip-speed distribution (\figslip{}, \figmodelslip{}) we marked the theoretical maximum slip-speed experienced with no stabilization effort (i.e. head angle = thorax angle), which we calculated as the maximum angular velocity of the stimulus in each cycle:
+\begin{linenomath*}%keep linenumbers either side, and in equation
+\begin{equation*}
+    2\pi{}\!f\!A\text{,}
+\end{equation*}
+\end{linenomath*}
+where $f$ is the oscillation frequency and $A$ is the oscillation amplitude. 
+
+\subsubsection*{Motion blur limit}
+The retinal slip speed at which motion blur occurs was approximated from a rule-of-thumb of one photoreceptor acceptance angle per response time \citep{Land2012-bu}. With an estimated acceptance angle of 2--\ang{4} and an estimated response time of 10~ms, motion blur would be expected to degrade visual information at slip speeds around 200--\SI[number-unit-product={}]{400}{\degree\per\s} and higher.\textbf{ (back up these figures with citations)}
 
 \subsubsection{Head-neck model}
-An previously-developed model of the dynamics of blowfly gaze stabilization \citep{Sabatier2014-zh} was modified to include only the passive physical properties of the head and neck. 
+A previously-developed model of the dynamics of blowfly gaze stabilization \citep{Sabatier2014-zh} was modified to include only the passive physical properties of the head and neck. 
 The following equation of motion for the head was solved at discrete time intervals:
+\begin{linenomath*}%keep linenumbers either side, and in equation
 \begin{equation*}
-\ddot\theta(t) = -\frac{k}{J}\theta(t) - \frac{c}{J}\dot\theta(t)\hbox{,}
+% \ddot\theta(t) = -\frac{k}{J}\theta(t) - \frac{c}{J}\dot\theta(t)\hbox{,}
+J\ddot\theta(t) + c\dot\theta(t) + k\theta(t)  = c\dot\phi(t) + k\phi(t)\hbox{,}
 \end{equation*}
-where $\theta$ is the roll angle of the head, $k$ and $c$ are the torsional spring and damping constants of the head-neck joint, respectively, and $J$ is the moment of inertia of the head, defined for a thin-walled spherical shell (approximating the hoverfly head) as:
+\end{linenomath*}
+where $\theta$ is the roll angle of the head, $\phi$ is the roll angle of the thorax (determined by the chirp stimulus time-series described above), $k$ and $c$ are the torsional spring and damping constants of the head-neck joint, respectively, and $J$ is the moment of inertia of the head, defined for a thin-walled spherical shell (approximating the hoverfly head) as:
+\begin{linenomath*}%keep linenumbers either side, and in equation
 \begin{equation*}
 J = \frac{2}{3}mr^2\hbox{,}
 \end{equation*}
+\end{linenomath*}
 where $m$ is the mass of the sphere and $r$ is its radius.
 
-The following values for physical parameters were used: $m$~=~\SI{10e-6}{kg}, $r$~=~\SI{0.002}{m}, $J$~=~\SI{2.66e-11}{kg.m^{2}} \citep{Van_Hateren1999-ux}, $k$~=~\SI{1e-8}{N.m.deg^{-1}}, and $c$~=~\SI{1e-9}{N.m.s.deg^{-1}}. 
+The following values for physical parameters were used: $m$~=~\SI{10e-6}{kg}, $r$~=~\SI{0.002}{m}, $J$~=~\SI{2.66e-11}{kg.m^{2}} \citep{Van_Hateren1999-ux}, $k$~=~\SI{1e-8}{N.m.deg^{-1}},  $c$~=~\SI{1e-9}{N.m.s.deg^{-1}}. 
+% \qty[mode = text]{1e-9}{N.m.s.deg^{-1}} 
 The values chosen for $k$ and $c$ were one order of magnitude smaller than those estimated for the blowfly \citep{Sabatier2014-zh}, in order to investigate the proposed low stiffness and damping of the hoverfly head-neck joint.
 \end{document}

@@ -10,11 +10,17 @@
 \definecolor{color3}{RGB}{0,0,0} % article title
 \definecolor{color4}{RGB}{4,73,185} % section heads
 \definecolor{tableheadcolor}{RGB}{206,235,238} % table header
-\definecolor{tabledingbat}{RGB}{0,162,179} % table lead-in block
+% \definecolor{tabledingbat}{RGB}{0,162,179} % table lead-in block
+
+% \fontsize{8}{10}\selectfont
+    % \linespread{1}\selectfont
+    
+\DeclareCaptionFormat{myformat}{\fontsize{8}{10}\linespread{1}\selectfont#1#2#3}
+\captionsetup{format=myformat}
 
 \DeclareCaptionLabelFormat{F}{Figure #2.}
-\DeclareCaptionLabelFormat{S}{Supplementary figure #2.}
-\DeclareCaptionLabelFormat{M}{Supplementary movie #2.}
+\DeclareCaptionLabelFormat{S}{Figure S#2.}
+\DeclareCaptionLabelFormat{M}{Movie #2.}
 % Use once at the start of a section to apply to all following figs, or within fig env:
 %   \captionsetup{labelformat=F}
 
@@ -24,9 +30,36 @@
 % {{\color{gray}\par\vskip4pt\rule\hsize{0.5pt}}}
 
 \DeclareFloatVCode{grayruleabove}%
-{{\color{gray}\rule\hsize{0.5pt}}}
+{{\color{gray}\rule\hsize{0.5pt}\vskip6pt}}
 \DeclareFloatVCode{grayrulebelow}%
-{{\color{gray}\rule\hsize{0.5pt}}}
+{{\color{gray}\vskip6pt\rule\hsize{0.5pt}}}
+
+% %% Set up the first page footnote/fact box here
+% \RequirePackage{float}
+% \floatstyle{plain}
+% \newfloat{sigstatement}{b!}{stt}
+
+% \additionalelement{%
+% \afterpage{\begin{sigstatement}
+% \sffamily
+% \mdfdefinestyle{pnassigstyle}{linewidth=0.5pt,backgroundcolor=color1,linecolor=black50,fontcolor=color4,innertopmargin=6pt,innerrightmargin=6pt,innerbottommargin=6pt,innerleftmargin=6pt}
+% \@ifundefined{@significancestatement}{}{%	
+% 	\begin{mdframed}[style=pnassigstyle]%
+% 	\section*{Significance Statement}%
+% 	\@significancestatement
+% 	\end{mdframed}
+% 	}
+% %     \medskip
+% % \scriptsize
+% % \@ifundefined{@authorcontributions}{}{\@authorcontributions}
+% % \vskip5pt%
+% % \@ifundefined{@authordeclaration}{}{\@authordeclaration}
+% % \vskip5pt%
+% % \@ifundefined{@equalauthors}{}{\@equalauthors}
+% % \vskip5pt%
+% % \@ifundefined{@correspondingauthor}{}{\@correspondingauthor}
+% \end{sigstatement}}
+% }
 
 
 \endinput

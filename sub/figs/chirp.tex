@@ -5,7 +5,7 @@
 \renewcommand{\figfile}{figs/fig1tight1col.jpg}
 \renewcommand{\figcommand}{figure} % not currently used
 \interspersestyle
-\floatsetup[figure]{capposition=beside,capbesideposition={right}}
+\floatsetup[figure]{capposition=beside,capbesideposition={right}}%
 
 \else
 \renewcommand{\figwidth}{1}
@@ -14,26 +14,35 @@
 \fi
 
 \begin{document}
-\begin{figure*}[hbt!]
-\begin{minipage}[c]{\textwidth}
+\noindent\begin{figure*}[!ht]%
+\noindent\begin{minipage}[c]{\textwidth}%
+\noindent
 \renewcommand{\familydefault}{\sfdefault}\normalfont
 \ifintersperse\else\centering\fi % less than fullwidth only 
 \ifshowfig
-\includegraphics[width=\figwidth\linewidth]{\figfile} \else \fi
+\noindent\includegraphics[width=\figwidth\linewidth]{\figfile} \else \fi
 \captionsetup{labelformat=F}
 
-\caption[]{
+\noindent\caption[]{
 \label{fig:chirp}
 \iftwocolumn\else\begin{internallinenumbers}\fi
 \textbf{Hoverfly gaze stabilization performance improves at high speeds}
- \begin{enumerate}
+ \noindent\begin{enumerate}
    
-    \item Experimental setup (left). Flies were tethered at the thorax to a step motor via a piece of cardboard. Sinusoidal oscillations of the motor simulated thorax roll perturbations of the fly. Diffuse light was delivered from the dorsal hemisphere while a dark ground in the ventral hemisphere provided a horizon as a visual reference for stabilization. A high-speed video camera captured the resulting compensatory rotations of the head (right). The cardboard tether displayed a high-contrast pattern to aid automatic-tracking of the thorax angle. A painted marker between the eyes aided tracking of the head angle. 
+    \item Experimental setup (left). Flies were tethered at the thorax to a step motor via a piece of cardboard. 
+    Oscillations of the motor simulated thorax roll perturbations of the fly. 
+    Diffuse light was delivered from the dorsal hemisphere while a dark ground in the ventral hemisphere provided a horizon as a visual reference for stabilization. A high-speed video camera captured the resulting compensatory rotations of the head (right). 
+    % The cardboard tether displayed a high-contrast pattern to aid automatic-tracking of the thorax angle. A painted marker between the eyes aided tracking of the head angle. 
+    Painted markers on the head and tether aided tracking.
     
-    \item Average time-series from experiments using a sinusoidal chirp stimulus for three species of fly. The stimulus oscillated the thorax (gray trace) with an increasing frequency, up to a maximum of \textasciitilde20~Hz at the midpoint of the experiment (5~s). The frequency then decreased at the same rate for the remainder of the experiment. The absolute angle of the fly's head is overlaid, demonstrating a stabilization effort which generally reduced the roll amplitude of the head in all species. Perfect stabilization would appear as a flat line at \ang{0} and no stabilization effort would result in the head angle following the thorax angle, oscillating at \ang{\pm30}. For the blowfly (top) and horsefly (middle), head roll amplitude increased with frequency, in contrast to the hoverfly (bottom), for which amplitude decreased at high frequencies. Traces show mean head roll angle across flies (\cvicina: \nval{8}; \tbromius: \nval{4}; \eaeneus: \nval{6}).
+    \item Average time-series from experiments using a sinusoidal chirp stimulus for three species of fly. 
+    % The stimulus oscillated the thorax (gray trace) with an increasing frequency, up to a maximum of 20~Hz at the midpoint of the experiment (5~s). 
+    The stimulus oscillated the thorax (gray trace) with a time-varying frequency profile.
+    % The frequency then decreased at the same rate for the remainder of the experiment. 
+    The absolute angle of the fly's head (color trace) is overlaid, demonstrating a stabilization effort which generally reduced the roll amplitude of the head in all species. Perfect stabilization would appear as a flat line at \SI{0}{\degree} and no stabilization effort would result in the head angle following the thorax angle, oscillating at \SI{\pm30}{\degree}. For the blowfly (top) and horsefly (middle), head roll motion increased with frequency, in contrast to the hoverfly (bottom), for which motion decreased at high frequencies. Traces show mean head roll angle across flies. Shaded area shows mean ± standard error (\cvicina: \nval{8}; \tbromius: \nval{4}; \eaeneus: \nval{6}).
 \end{enumerate}
 \iftwocolumn\else\end{internallinenumbers}\fi
-}
-\end{minipage}
-\end{figure*}
-\end{document}
+}%
+\end{minipage}%
+\end{figure*}%
+\end{document}%

@@ -19,8 +19,6 @@
 
 
 \begin{document}
-
-
 \begin{figure*}[htb!]
 \begin{minipage}[c]{\textwidth}
 \renewcommand{\familydefault}{\sfdefault}\normalfont
@@ -37,18 +35,21 @@
 
  \begin{enumerate}
 
-    % episyrphus chirp trace
-    \item (\ebalteatus: \nval{13})
-    
-    % eristalis chirp trace
-    \item (\etenax: \nvalsingle{1})
-    
-    % episyrphus video frame
-    \item Frame capture of \ebalteatus{} experiment showing >\ang{180} rotation of the head (see \movieepisyrphus).
+   
+  
+      % eristalis chirp trace
+    \item Time-series from a single chirp experiment for a second species of hoverfly (\etenax: \nvalsingle{1}). Arrowheads indicate large angle, spontaneous roll rotations of the head which were uncorrelated with the stimulus.
+    % Perfect stabilization would appear as a flat line at \SI{0}{\degree} and no stabilization effort would result in the head angle following the thorax angle, oscillating at \SI{\pm30}{\degree}.
+   
+   % episyrphus chirp trace
+    \item  Average time-series from chirp experiments for a third species of hoverfly. Trace shows mean head roll angle across flies. Shaded area shows mean ± standard error (\ebalteatus: \nval{13}).   
     
     % eristalis video frame
-    \item Frame capture of \etenax{} experiment showing momentary head rotation uncorrelated with thorax oscillation (see \movieeristalis).
- 
+    \item Frame capture of \etenax{} chirp experiment showing momentary stabilized head at offset roll angle (see \movieet{}).
+   
+   % episyrphus video frame
+    \item Frame capture of \ebalteatus{} experiment showing inversion of the head (see \movieeb{}). 
+
  \end{enumerate}
 \iftwocolumn\else\end{internallinenumbers}\fi
 }%

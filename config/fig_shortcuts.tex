@@ -1,24 +1,28 @@
-\newcommand{\figchirp}{Fig.~\ref{fig:chirp}}
-\newcommand{\figcycles}{Fig.~\ref{fig:cycles}}
-\newcommand{\figslip}{Fig.~\ref{fig:slipspeed}}
-\newcommand{\figslipmode}{Fig.~\ref{fig:slipspeedmode}}
-\newcommand{\figbode}{Fig.~\ref{fig:bode}}
-\newcommand{\figspecies}{Fig.~\ref{fig:otherspecies}}
-\newcommand{\figmodel}{Fig.~\ref{fig:model}}
-\newcommand{\figmodelslip}{Fig.~S\ref{fig:modelslipspeed}}
+% \newcommand{\figchirp}{Fig.~\ref{fig:chirp}}
+\newcommand{\figchirp}[1]{\hyperref[fig:chirp]{Fig.~\ref{fig:chirp}}#1}
+\newcommand{\figcycles}[1]{\hyperref[fig:cycles]{Fig.~\ref{fig:cycles}}#1}
+\newcommand{\figslip}[1]{\hyperref[fig:slipspeed]{Fig.~\ref{fig:slipspeed}}#1}
+\newcommand{\figslipmode}[1]{\hyperref[fig:slipspeedmode]{Fig.~\ref{fig:slipspeedmode}}#1}
+\newcommand{\figbode}[1]{\hyperref[fig:bode]{Fig.~\ref{fig:bode}}#1}
+\newcommand{\figspecies}[1]{\hyperref[fig:otherspecies]{Fig.~\ref{fig:otherspecies}}#1}
+\newcommand{\figmodel}[1]{\hyperref[fig:model]{Fig.~\ref{fig:model}}#1}
+\newcommand{\figmodelslip}[1]{\hyperref[fig:modelslipspeed]{Fig.~S\ref{fig:modelslipspeed}}#1}
 
-\newcommand{\movieepisyrphus}{Movie~\ref{fig:movieepisyrphus}}
-\newcommand{\movieeristalis}{Movie~\ref{fig:movieeristalis}}
+\newcommand{\moviecv}[1]{\hyperref[fig:moviecalliphora]{Movie~\ref{fig:moviecalliphora}}#1}
+\newcommand{\movietb}[1]{\hyperref[fig:movietabanus]{Movie~\ref{fig:movietabanus}}#1}
+\newcommand{\movieea}[1]{\hyperref[fig:movieeristalinus]{Movie~\ref{fig:movieeristalinus}}#1}
+\newcommand{\movieeb}[1]{\hyperref[fig:movieepisyrphus]{Movie~\ref{fig:movieepisyrphus}}#1}
+\newcommand{\movieet}[1]{\hyperref[fig:movieeristalis]{Movie~\ref{fig:movieeristalis}}#1}
 
-\newcommand{\figwidth}{0.9}
-\newcommand{\figwidthonecol}{0.4}
-\newcommand{\figwidthonepointfivecol}{0.6}
+\newcommand{\figwidth}{0.9}%{0.9}
+\newcommand{\figwidthonecol}{0.4}%{0.4}
+\newcommand{\figwidthonepointfivecol}{0.6}%{0.6}
 \newcommand{\figwidthtwocol}{0.9}
 \newcommand{\figcommand}{figure*} % default to pagewidth
 \newcommand{\figfile}{figs/filename.jpg}
 % \newcommand{\figlinenumber}{1}
 
-\newcommand{\pval}[2][=]{\textit{P}~#1~#2} % default 1st parameter is '='.. use square brackets to enter <, > etc: \pval[<]{0.05} 
+\newcommand{\pval}[2][=]{\textit{P}#1#2} % default 1st parameter is '='.. use square brackets to enter <, > etc: \pval[<]{0.05} 
 % \newcommand{\nval}[1]{\textit{N}~=~#1}
 \newcommand{\nval}[1]{#1 flies}
 \newcommand{\nvalsingle}[1]{#1 fly}
@@ -26,4 +30,24 @@
 \newcommand{\interspersestyle}{\floatsetup[figure]{postcode=grayrulebelow,heightadjust=all,capbesideposition={center}}} %valign=c,precode=grayruleabove
 
 
+% \newcommand{\angsi}{omom}{%
+    % \ang[#1]{#2}\,\si[#3]{#4}%
+% }
 
+\newcommand{\degpersec}{$\!\!\:\mbox{\textdegree\,}\text{s}^\text{\textminus1}$}
+\newcommand{\degpersecsquare}{$\!\!\:\mbox{\textdegree\,}\text{s}^\text{\textminus2}$}
+
+
+
+% \renewcommand{\deg}{\textdegree}
+% \renewcommand{\ang}[#1]{\ang[number-unit-product={}]{#1}}
+% \newcommand{\angvel}[#1]{\ang[number-unit-product={}]{#1}\degpersec}
+
+%°
+
+% \let\oldequation\equation
+% \let\oldendequation\endequation
+
+% \renewenvironment{equation}
+%   {\linenomathNonumbers\oldequation}
+%   {\oldendequation\endlinenomath}
