@@ -21,24 +21,24 @@ Normal wing-stroke, leg-tuck and head movements were verified before experiments
 Tethered animals were secured to a step-motor which was controlled by a micro-stepping driver (P808, Astrosyn).
 The motor step resolution used was either 5000 or 3200 steps per revolution, for 0--10~Hz or 15--25~Hz oscillations, respectively.
 The motor driver was controlled through Matlab (R2014a, Mathworks) via a DAQ (NI-6025E, National Instruments).
-A hemispherical false horizon made of black-painted plastic, 50~mm diameter, was positioned beneath the animal with the top edge close to the eye equator.
+A hemispherical false horizon made of black-painted plastic, approximately 50~mm diameter, was positioned beneath the animal with the top edge close to the eye equator.
 A slightly larger diameter translucent white plastic hemisphere was positioned above the fly to form a light diffuser which encompassed the horizon (\figchirp{A}). 
 Illumination was provided by four light guides (KL 1500, Schott).
 Luminance at the position of the animal was measured to be \SI{500}{Cd.m^{-2}}.
 A small opening in the front of the horizon permitted a head-on view of the animal.
 Airflow was applied continuously during experiments to encourage flight.
 
-One of two high-speed cameras was used to record experiments: one for shorter experiments (Fastcam SA3, Photron) with a 100~mm macro lens (Zeiss), and one with higher storage capacity for longer experiments (Phantom v211, Vision Research) with a 180~mm macro lens (Sigma).
+One of two high-speed cameras was used to record experiments: one for shorter experiments (Fastcam SA3, Photron) with a 100~mm macro lens (\textcolor{red}{Tokina/Zeiss?}), and one with higher storage capacity for longer experiments (Phantom v211, Vision Research) with a 180~mm macro lens (Sigma).
 Aperture sizes were adjusted between $f$/3.5--5.6  depending on the length of the animal and depth-of-field required. Frame-rates up to 1200~fps were chosen according to the length of the experiment and the stimulus frequency, ensuring at least 1 frame per \ang{2} of rotation.
 
 \subsubsection{Stimulus protocol}
 The chirp stimulus time-series was defined as:
 \begin{linenomath*}%keep linenumbers either side, and in equation
 \begin{equation*}
-    x(t)=sin(2\pi f_0t+\pi r t^2)\hbox{,}
+    x(t)=A.sin(2\pi f_0t+\pi r t^2)\hbox{,}
 \end{equation*}
 \end{linenomath*}
-where $f_0$ is the initial frequency, $t$ is the time vector, and $r$ is the chirp rate---the rate of change in frequency---over the time interval, $T$: 
+where $A$ is the oscillation amplitude (\ang{30}), $f_0$ is the initial frequency (0~Hz), $t$ is the time vector, and $r$ is the chirp rate---the rate of change in frequency---over the time interval, $T$ (10~s): 
 \begin{linenomath*}%keep linenumbers either side, and in equation
 \begin{equation*}
     r=(f_{max}-f_0)/T
@@ -53,7 +53,7 @@ A positive and a negative chirp rate were used within each experiment:
   \end{cases}
 \end{equation*}
 \end{linenomath*}
-with a maximum frequency of \SI{20}{Hz}.
+with a maximum frequency, $f_{max}$, of \SI{20}{Hz}.
 Experiments using constant-frequency stimuli varied in length and number of cycles, from 3~cycles at 0.06~Hz to 250~cycles at 25~Hz. 
 Experiments using 15--25~Hz stimuli required an initial ramp in amplitude to overcome the inertia of the step motor: the amplitude reached \SI{\pm30}{\degree} within 2~s, and 10~s of subsequent cycles were analyzed per experiment.
 
@@ -72,7 +72,8 @@ For constant-frequency sinusoidal oscillations, the angular velocity of the stim
 where $f$ is the oscillation frequency and $A$ is the oscillation amplitude. 
 
 \subsubsection*{Motion blur limit}
-The retinal slip speed at which motion blur occurs was approximated from a rule-of-thumb of one photoreceptor acceptance angle per response time \citep{Land2012-bu}. With an estimated acceptance angle of 2--\ang{4} and an estimated response time of 10~ms, motion blur would be expected to degrade visual information at slip speeds around 200--\SI[number-unit-product={}]{400}{\degree\per\s} and higher.\textbf{ (back up these figures with citations)}
+The retinal slip speed at which motion blur occurs was approximated from a rule-of-thumb of one photoreceptor acceptance angle per response time \citep{Land2012-bu}. With an estimated range of acceptance angles of 1--\ang{2} for the species studied \citep{Horridge1976-yu, Straw2006-jc} and a response time of 10~ms, motion blur would be expected to begin to degrade visual information at slip speeds around 100--\SI[number-unit-product={}]{200}{\degree\per\s} and higher. 
+Note that this does not imply an upper limit to useful motion vision---responses in motion-sensitive neurons in Diptera have been recorded at greater image velocities \citep{OCarroll1996-pl}.
 
 \subsubsection{Head-neck model}
 A previously-developed model of the dynamics of blowfly gaze stabilization \citep{Sabatier2014-zh} was modified to include only the passive physical properties of the head and neck. 
@@ -91,7 +92,7 @@ J = \frac{2}{3}mr^2\hbox{,}
 \end{linenomath*}
 where $m$ is the mass of the sphere and $r$ is its radius.
 
-The following values for physical parameters were used: $m$~=~\SI{10e-6}{kg}, $r$~=~\SI{0.002}{m}, $J$~=~\SI{2.66e-11}{kg.m^{2}} \citep{Van_Hateren1999-ux}, $k$~=~\SI{1e-8}{N.m.deg^{-1}},  $c$~=~\SI{1e-9}{N.m.s.deg^{-1}}. 
+The following values for physical parameters were used: $m$~=~\SI{10e-6}{kg}, $r$~=~\SI{0.002}{m}, $J$~=~\SI{2.66e-11}{kg.m^{2}}, $k$~=~\SI{1e-8}{N.m.deg^{-1}},  $c$~=~\SI{1e-9}{N.m.s.deg^{-1}}. 
 % \qty[mode = text]{1e-9}{N.m.s.deg^{-1}} 
 The values chosen for $k$ and $c$ were one order of magnitude smaller than those estimated for the blowfly \citep{Sabatier2014-zh}, in order to investigate the proposed low stiffness and damping of the hoverfly head-neck joint.
 \end{document}

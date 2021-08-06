@@ -212,13 +212,13 @@ math-celsius=\mbox{\!\!\!\:\textdegree}C
     \usepackage[sort&compress]{natbib} \bibpunct{(}{)}{;}{author-year}{}{,} % removed option [nonamebreak] (prevents names breaking across lines)
 \fi
 \bibliographystyle{bib/modern}
+
 \addto{\captionsenglish}{\renewcommand{\refname}{References}}
 % \setlength{\bibsep}{4pt}
 % \def\bibfont{\small}
 %\makeatletter 
 \renewcommand\@biblabel[1]{#1.\hspace{0.2cm}} 
 %\makeatother
-
 
 
 % Table style
@@ -397,15 +397,42 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
  \vskip27pt%
 }%
 
+\def\xsigstatement{sigstatement}
+\long\def\sigstatement#1\end#2{\def\two{#2}\ifx\two\xsigstatement
+\long\gdef\thesigstatement{\ignorespaces#1}
+\def\go{\end{sigstatement}}\else
+\typeout{^^J^^J PLEASE DO NOT USE ANY \string\begin\space \string\end^^J
+COMMANDS WITHIN sigstatement^^J^^J}#1\end{#2}
+\gdef\thesigstatement{\vskip12pt BADLY FORMED sigstatement: PLEASE DO
+NOT USE {\tt\string\begin...\string\end} COMMANDS WITHIN
+THE sigstatement\vskip12pt}\let\go\relax\fi
+\go}
+
+% Custom significance statement box 
+\newcommand{\sigstatementcontent}{
+\afterpage{%\clearpage
+% \begin{minipage}[c]{0.5\textwidth}
+\sffamily
+\mdfdefinestyle{pnassigstyle}{linewidth=0.5pt,backgroundcolor=color2,linecolor=black50,fontcolor=color3,innertopmargin=6pt,innerrightmargin=6pt,innerbottommargin=6pt,innerleftmargin=6pt}%
+\begin{mdframed}[style=pnassigstyle]    
+\subsubsection{\MakeUppercase{Significance Statement}}
+{\thesigstatement}
+\end{mdframed}
+% \end{minipage}
+}
+}%
+
 % Custom title page
 \renewcommand{\@maketitle}{\bgroup\setlength{\parindent}{0pt}%
 \begin{adjustwidth}{0pt}{24pt}
 \begin{flushleft}
 {%
 % \vskip56pt%
-\vskip46pt%
+% \vskip46pt%
+% \vskip16pt%
+\vskip8pt%
 {\raggedright \titlefont \@title\par}%
-\vskip11pt
+\vskip11pt%
 {\raggedright \@author\par}
 \vskip20pt%
 }%
@@ -414,6 +441,9 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 \egroup
 {%
 \abscontent
+}%
+{%
+\sigstatementcontent
 }%
 % \vskip20pt%
 }%
@@ -492,6 +522,9 @@ Manuscript compiled: \today%
 \setlength{\TPVertModule}{1pt}
 \textblockorigin{0pt}{0pt} % start everything near the top-left corner
 
+\RequirePackage{soul}
+
+
 %% following moved to .sty file
 % \DeclareCaptionLabelFormat{F}{Figure #2 ---}
 % \DeclareCaptionLabelFormat{S}{Figure S#2 ---}
@@ -515,7 +548,7 @@ Manuscript compiled: \today%
 
 %% Article meta data additional fields
 \newcommand{\additionalelement}[1]{\def\@additionalelement{#1}}
-\newcommand{\significancestatement}[1]{\def\@significancestatement{#1}}
+% \newcommand{\significancestatement}[1]{\def\@significancestatement{#1}}
 %% For the Significance Statement & footnote on the first page
 \RequirePackage{afterpage}
 \RequirePackage[framemethod=tikz]{mdframed}

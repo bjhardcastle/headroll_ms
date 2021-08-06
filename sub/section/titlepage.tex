@@ -14,6 +14,7 @@ Passive inertial damping improves
 \author[1,2*]{Ben~J~Hardcastle}
 \author[1,3]{Karin~Bierig}
 \author[1,4]{Francisco~JH~Heras}
+\author[1,5]{Kit~D~Longden}
 \author[1]{Daniel~A~Schwyn}
 \author[1*]{Holger~G~Krapp}
 
@@ -29,10 +30,11 @@ Passive inertial damping improves
 
 \affil[3]{Present address: Max Planck Institute for Intelligent Systems, T\"ubingen, Germany}
 
-\affil[4]{Present address: Center for the Unknown, Champalimaud Research Foundation, Lisbon, Portugal}
+\affil[4]{Present address: Champalimaud Research, Champalimaud Center for the Unknown, Lisbon, Portugal}
 
+\affil[5]{Present address: Janelia Research Campus, Howard Hughes Medical Institute, Ashburn, USA}
 
-\keywords{motion vision $|$ motor control $|$ head movements $|$ multisensory integration $|$ frequency analysis $|$ biomechanics $|$ Diptera $|$ inter-species comparison}
+\keywords{motion vision $|$ motor control $|$ head movements $|$ multisensory integration $|$ frequency analysis $|$ biomechanics $|$ Diptera $|$ cross-species comparison}
 %% For the footnote.
 %% Give the last name of the first author if only one author;
 % \runningauthor{FirstAuthorLastname}
@@ -41,24 +43,28 @@ Passive inertial damping improves
 %% last name of the first author followed by et al, if more than two authors.
 % \runningauthor{FirstAuthorLastname \textit{et al.}}
 %% ################################################
-
 \begin{abstract}
     \subfile{abstract} 
 \end{abstract}
 %% ################################################
+\begin{sigstatement}
+    \subfile{sub/section/sigstatement} 
+\end{sigstatement}
+%% ################################################
 \begin{document}
 \maketitle
-
 \thispagestyle{firststyle}
-\afterpage{
-% \begin{minipage}[c]{0.45\textwidth}
-\sffamily
-\mdfdefinestyle{pnassigstyle}{linewidth=0.5pt,backgroundcolor=color2,linecolor=black50,fontcolor=color3,innertopmargin=6pt,innerrightmargin=6pt,innerbottommargin=6pt,innerleftmargin=6pt}
-\begin{mdframed}[style=pnassigstyle]    \subsubsection{\MakeUppercase{Significance Statement}}
-	Across the animal kingdom, reflexes are found which stabilize the eyes to reduce the impact of motion blur on vision---analogous to the image stabilization functions found in modern cameras. These reflexes can be complex, often combining predictions about movement with information from multiple sensory systems which continually measure self-motion and provide feedback. The processing of this information in the nervous system incurs time delays which impose limits on performance when fast stabilization is required. Hoverflies overcome the limitations of sensory-driven stabilization reflexes by exploiting the passive stability provided by the head during roll perturbations with particularly high rotational kinematics. Integrating passive and active mechanisms thus extends the useful range of vision and likely facilitates distinctive aspects of hoverfly flight.
-\end{mdframed}
-% \end{minipage}
-}
+
+% \afterpage{%\clearpage
+% % \begin{minipage}[c]{0.5\textwidth}
+% \sffamily
+% \mdfdefinestyle{pnassigstyle}{linewidth=0.5pt,backgroundcolor=color2,linecolor=black50,fontcolor=color3,innertopmargin=6pt,innerrightmargin=6pt,innerbottommargin=6pt,innerleftmargin=6pt}%
+% \begin{mdframed}[style=pnassigstyle]    
+% \subsubsection{\MakeUppercase{Significance Statement}}
+% 	Across the animal kingdom, reflexes are found which stabilize the eyes to reduce the impact of motion blur on vision---analogous to the image stabilization functions found in modern cameras. These reflexes can be complex, often combining predictions about movement with information from multiple sensory systems which continually measure self-motion and provide feedback. The processing of this information in the nervous system incurs time delays which impose limits on performance when fast stabilization is required. Hoverflies overcome the limitations of sensory-driven stabilization reflexes by exploiting the passive stability provided by the head during roll perturbations with particularly high rotational kinematics. Integrating passive and active mechanisms thus extends the useful range of vision and likely facilitates distinctive aspects of hoverfly flight.
+% \end{mdframed}
+% % \end{minipage}
+% }
 
 % don't include date if draft mode is off 
 \ifdraft\else\includedatefalse\fi
@@ -70,6 +76,8 @@ Passive inertial damping improves
 \correspondingauthoraffiliation{*}{Correspondence: \href{hardcastle@ucla.edu}{hardcastle@ucla.edu}, \href{h.g.krapp@imperial.ac.uk}{h.g.krapp@imperial.ac.uk}}
 \footnotestatement{The authors declare no competing interest.}
 \footnotestatement{Classification: Biological Sciences >> Neuroscience, Physical Sciences >> Engineering}
+
 \vspace{-40pt}% Only used for adjusting extra space in the left column of the first page
+
 \captionsetup{labelformat=F}
 \end{document}

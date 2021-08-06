@@ -359,6 +359,13 @@ FUNCTION {non.stop}
    #-1 #1 substring$ "." =
 }
 
+FUNCTION {add.period}
+{ non.stop
+    { "." * }
+    'skip$
+  if$
+}
+
 FUNCTION {new.sentence.checka}
 { empty$
     'skip$
@@ -1126,6 +1133,40 @@ FUNCTION {format.journal.date}
   if$
 }
 
+
+FUNCTION {format.date}
+{
+  no.blank.or.punct
+  ""
+  duplicate$ empty$
+  year  "year"  bibinfo.check duplicate$ empty$
+    { swap$ 'skip$
+        { "there's a month but no year in " cite$ * warning$ }
+      if$
+      *
+    }
+    { swap$ 'skip$
+        {
+          swap$
+          " " * swap$
+        }
+      if$
+      *
+    }
+  if$
+}
+
+FUNCTION {format.date}
+{ year "year" bibinfo.check duplicate$ empty$
+    {
+    }
+    'skip$
+  if$
+  extra.label *
+  before.all 'output.state :=
+  after.sentence 'output.state :=
+}
+
 %FUNCTION {format.date}
 %{
  % no.blank.or.punct
@@ -1553,9 +1594,14 @@ FUNCTION {article}
 new.block
   no.blank.or.punct
 add.blank
-  format.date parenthesize
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ % format.date parenthesize
+%add.blank
+%  "year" output.check
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+  format.date "year" output.check parenthesize
 add.blank
-  "year" output.check
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 new.block
 no.blank.or.punct
   format.title "title" output.check
@@ -1564,8 +1610,8 @@ no.blank.or.punct
     { "type" output.check }
   if$
 new.block
-no.blank.or.punct
-"." *
+%no.blank.or.punct
+add.period
 add.blank
   journal
 emphasize
@@ -2131,7 +2177,7 @@ FUNCTION {begin.bib}
   "\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi"
   write$ newline$
   "\expandafter\ifx\csname href\endcsname\relax"
-  write$ newline$
+  write$ newline$   
   "  \def\href#1#2{#2}\fi"
   write$ newline$
   "\expandafter\ifx\csname burlalt\endcsname\relax"
