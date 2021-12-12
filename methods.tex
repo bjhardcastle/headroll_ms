@@ -16,6 +16,7 @@ A cardboard tether was attached to the pro-thorax using beeswax.
 The tether was oriented to give an approximately \SI{0}{\degree} attitude of the body during tethered-flight.
 For experiments with the halteres removed, the shaft of the halteres was severed as close as possible to its base using sharp micro-dissection scissors.
 Normal wing-stroke, leg-tuck and head movements were verified before experiments.  
+Although we considered testing anesthetized or sacrificed animals, finding a lack of inertial stabilization in this condition could have a number of possible causes, such as a disabled mechanism for switching to a passive head-neck joint. 
 
 \subsubsection{Experimental setup}
 Tethered animals were secured to a step-motor which was controlled by a micro-stepping driver (P808, Astrosyn).
@@ -28,7 +29,7 @@ Luminance at the position of the animal was measured to be \SI{500}{Cd.m^{-2}}.
 A small opening in the front of the horizon permitted a head-on view of the animal.
 Airflow was applied continuously during experiments to encourage flight.
 
-One of two high-speed cameras was used to record experiments: one for shorter experiments (Fastcam SA3, Photron) with a 100~mm macro lens (\textcolor{red}{Tokina/Zeiss?}), and one with higher storage capacity for longer experiments (Phantom v211, Vision Research) with a 180~mm macro lens (Sigma).
+Two high-speed cameras were used to record experiments: one for shorter experiments (Fastcam SA3, Photron) with a 100~mm macro lens (Zeiss), and one with higher storage capacity for longer experiments (Phantom v211, Vision Research) with a 180~mm macro lens (Sigma).
 Aperture sizes were adjusted between $f$/3.5--5.6  depending on the length of the animal and depth-of-field required. Frame-rates up to 1200~fps were chosen according to the length of the experiment and the stimulus frequency, ensuring at least 1 frame per \ang{2} of rotation.
 
 \subsubsection{Stimulus protocol}
@@ -60,7 +61,7 @@ Experiments using 15--25~Hz stimuli required an initial ramp in amplitude to ove
 \subsubsection{Video analysis}
 Recorded experiments were analyzed automatically to extract the roll angles of the head and the cardboard tether in each video frame. 
 Analysis was carried out in Labview (v2013, National Instruments) using a modified version of a previously-developed custom template-matching method \citep{Parsons2008-bs}. 
-Only experiments in which the animal flew continuously for all stimulus cycles were analyzed.
+Only experiments in which the animal flew continuously for all stimulus cycles were analyzed. Subsequent analysis of roll angle time-series was carried out in Matlab (2020b, Mathworks).
 
 \subsubsection{Maximum stimulus velocity}
 For constant-frequency sinusoidal oscillations, the angular velocity of the stimulus varied throughout each cycle. For plots of slip-speed distribution (\figslip{}, \figmodelslip{}) we marked the theoretical maximum slip-speed experienced with no stabilization effort (i.e. head angle = thorax angle), which we calculated as the maximum angular velocity of the stimulus in each cycle:

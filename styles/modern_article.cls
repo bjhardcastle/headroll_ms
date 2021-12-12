@@ -443,7 +443,10 @@ THE sigstatement\vskip12pt}\let\go\relax\fi
 \abscontent
 }%
 {%
+% \@additionalelement% alternative method for sigstatement -- see pnas template
+% \ifpnas
 \sigstatementcontent
+% \else\fi
 }%
 % \vskip20pt%
 }%
@@ -546,13 +549,41 @@ Manuscript compiled: \today%
 \setlist[enumerate]{itemsep=0pt,topsep=3pt,partopsep=0pt,label=\textbf{\Alph*:}}
 }
 
-%% Article meta data additional fields
-\newcommand{\additionalelement}[1]{\def\@additionalelement{#1}}
-% \newcommand{\significancestatement}[1]{\def\@significancestatement{#1}}
 %% For the Significance Statement & footnote on the first page
 \RequirePackage{afterpage}
 \RequirePackage[framemethod=tikz]{mdframed}
 
+%% Article meta data additional fields
+% \newcommand{\additionalelement}[1]{\def\@additionalelement{#1}}
+% \newcommand{\significancestatement}[1]{\def\@significancestatement{#1}}
+
+% %% Set up the first page footnote/fact box here
+% \RequirePackage{float}
+% \floatstyle{plain}
+% \newfloat{sigstatement}{b!}{stt}
+
+% \additionalelement{%
+% \afterpage{\begin{sigstatement}
+% \sffamily
+% \mdfdefinestyle{pnassigstyle}{linewidth=0.5pt,backgroundcolor=color2,linecolor=black50,fontcolor=color3,innertopmargin=6pt,innerrightmargin=6pt,innerbottommargin=6pt,innerleftmargin=6pt}%
+% \@ifundefined{@significancestatement}{}{%	
+% 	\begin{mdframed}[style=pnassigstyle]%
+% 	\nolinenumbers
+% 	\section*{Significance Statement}%
+% 	\@significancestatement
+% 	\end{mdframed}
+% 	}
+% %     \medskip
+% % \scriptsize
+% % \@ifundefined{@authorcontributions}{}{\@authorcontributions}
+% % \vskip5pt%
+% % \@ifundefined{@authordeclaration}{}{\@authordeclaration}
+% % \vskip5pt%
+% % \@ifundefined{@equalauthors}{}{\@equalauthors}
+% % \vskip5pt%
+% % \@ifundefined{@correspondingauthor}{}{\@correspondingauthor}
+% \end{sigstatement}}
+% }
 
 \RequirePackage{subfiles} % Best loaded last in the preamble
 

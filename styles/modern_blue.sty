@@ -34,37 +34,12 @@
 \DeclareFloatVCode{grayrulebelow}%
 {{\color{gray}\vskip6pt\rule\hsize{0.5pt}}}
 
-% %% Set up the first page footnote/fact box here
-% \RequirePackage{float}
-% \floatstyle{plain}
-% \newfloat{sigstatement}{b!}{stt}
-
-% \additionalelement{%
-% \afterpage{\begin{sigstatement}
-% \sffamily
-% \mdfdefinestyle{pnassigstyle}{linewidth=0.5pt,backgroundcolor=color1,linecolor=black50,fontcolor=color4,innertopmargin=6pt,innerrightmargin=6pt,innerbottommargin=6pt,innerleftmargin=6pt}
-% \@ifundefined{@significancestatement}{}{%	
-% 	\begin{mdframed}[style=pnassigstyle]%
-% 	\section*{Significance Statement}%
-% 	\@significancestatement
-% 	\end{mdframed}
-% 	}
-% %     \medskip
-% % \scriptsize
-% % \@ifundefined{@authorcontributions}{}{\@authorcontributions}
-% % \vskip5pt%
-% % \@ifundefined{@authordeclaration}{}{\@authordeclaration}
-% % \vskip5pt%
-% % \@ifundefined{@equalauthors}{}{\@equalauthors}
-% % \vskip5pt%
-% % \@ifundefined{@correspondingauthor}{}{\@correspondingauthor}
-% \end{sigstatement}}
-% }
-
 \newenvironment{revised}%
   {\color{red!80!black}}%
 {}
 \newenvironment{highlight}%
   {\color{yellow!100!yellow}}%
 {}
+
+
 \endinput
