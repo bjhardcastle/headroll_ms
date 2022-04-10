@@ -444,9 +444,9 @@ THE sigstatement\vskip12pt}\let\go\relax\fi
 }%
 {%
 % \@additionalelement% alternative method for sigstatement -- see pnas template
-% \ifpnas
+\ifpnas
 \sigstatementcontent
-% \else\fi
+\else\fi
 }%
 % \vskip20pt%
 }%

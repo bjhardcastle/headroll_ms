@@ -20,7 +20,6 @@
 \ifdraft\else\subfile{sub/section/titlepage}\fi
 % % start line numbers after firstpage material
 \linenumbers 
-% \title{Hoverfly head roll gaze stabilization through inertial damping}
 % % abstract
 % Gaze stabilization reflexes reduce motion blur and simplify the processing of visual information during rotational movements by keeping the eyes level.
 % Typically, these reflexes depend on estimates of the rotational motion of the body, head and eyes acquired by visual or mechanosensory systems, with the exact requirements likely reflecting an animal's repertoire of movements and behavior. 
@@ -151,6 +150,11 @@ We therefore asked how effective hoverfly gaze stabilization is at reducing head
 
 At each frequency tested, we found the probability distribution of retinal slip-speeds experienced by each fly, i.e. the speed of visual motion across the eyes (\figslip{A--C}).
 For each distribution we also marked the maximum slip-speed that would typically be experienced if no stabilization effort were made (slip-speed = thorax speed).
+
+As expected for the blowfly and horsefly, the peak (mode) of each distribution shifts progressively further towards higher slip-speeds with increasing stimulus frequency, and upon removal of the halteres (\figslip{A,B}, \figslipmode{A,B}).
+Based on typical measurements of the compound eye geometry and photoreceptor response characteristics in blowflies and hoverflies, we estimated the slip-speed at which motion blur would begin to degrade spatial information to be between 100--\SI[number-unit-product={}]{200}{\degree\per\second} (see Materials and Methods).
+The blowfly and horsefly both pass this limit, and are far beyond it at 15~Hz, or 10~Hz with their halteres removed (\figslipmode{A,B}), while slip-speed in the hoverfly plateaus just above this approximate limit for the intact animal (\figslipmode{C}). With the halteres removed, the mode of the slip-speed distribution exceeds \SI[number-unit-product={}]{1000}{\degree\per\s} in the hoverfly at 10~Hz, but is brought under the limit at higher frequencies.
+We conclude that gaze stabilization in \eaeneus{} is effective across a wider dynamic range than in the other two species, and likely reduces head motion to be within, or close to, a range in which visual information is only mildly affected by motion blur.
 %% ################################################
 %% ################################################
 %% ################################################
@@ -158,12 +162,7 @@ For each distribution we also marked the maximum slip-speed that would typically
 \ifintersperse\subfile{sub/figs/otherspecies}\else\fi
 %% ################################################
 
-As expected for the blowfly and horsefly, the peak (mode) of each distribution shifts progressively further towards higher slip-speeds with increasing stimulus frequency, and upon removal of the halteres (\figslip{A,B}, \figslipmode{A,B}).
-Based on typical measurements of the compound eye geometry and photoreceptor response characteristics in blowflies and hoverflies, we estimated the slip-speed at which motion blur would begin to degrade spatial information to be between 100--\SI[number-unit-product={}]{200}{\degree\per\second} (see Materials and Methods).
-The blowfly and horsefly both pass this limit, and are far beyond it at 15~Hz, or 10~Hz with their halteres removed (\figslipmode{A,B}), while slip-speed in the hoverfly plateaus just above this approximate limit for the intact animal (\figslipmode{C}). With the halteres removed, the mode of the slip-speed distribution exceeds \SI[number-unit-product={}]{1000}{\degree\per\s} in the hoverfly at 10~Hz, but is brought under the limit at higher frequencies.
-We conclude that gaze stabilization in \eaeneus{} is effective across a wider dynamic range than in the other two species, and likely reduces head motion to be within, or close to, a range in which visual information is only mildly affected by motion blur.
-
-\subsection{Hoverfly head-neck joint facilitates stabilization through inertial damping}
+\subsection{Hoverfly head-neck joint specializations}
 We next asked whether the high-speed gaze stabilization behavior is unique to \eaeneus{}, and how it might function. To answer these questions we turned to two other members of the Syrphidae family: the common drone fly, \et{}, and the marmalade fly, \eb{}. In both of these hoverfly species, we found stabilization behavior in response to the chirp stimulus which was qualitatively similar to \ea{}, with a reduction in head roll amplitude at high frequencies (\figspecies{A,B}). This finding suggests that a similar mechanism may facilitate high-speed stabilization across hoverflies.
 
 %\begin{revised}
@@ -193,7 +192,7 @@ Based on these observations, we propose that active control of the neck muscle s
 %
 % The flexibility of the head-neck joint under such conditions also appeared to allow for large rotations of the head, with little apparent influence of the neck muscles.
 %
-\subsection{A head-neck model captures high-speed hoverfly stabilization behavior} % with low torsional stiffness
+\subsection{A passive head-neck model with low torsional stiffness captures hoverfly stabilization behavior} 
 Could inertial damping explain the stabilization behavior observed in hoverflies?
 Modeling a purely passive, frictionless head-neck joint system with reduced torsional stiffness and damping constants shows that head roll amplitude does indeed decrease with frequency in response to a chirp stimulus (\figmodel{A,B}), strongly resembling the behavioral response observed in hoverflies at high frequencies (\figchirp{D}, \figspecies{A,B}).
 
@@ -287,7 +286,7 @@ The design of energy-efficient, artificial image stabilization systems may take 
     \linespread{1}\selectfont
 %     \widowpenalty=10000
 % \clubpenalty=10000
-    \bibliography{paperpilelive}
+    \bibliography{paperpile}
 \endgroup
 %% ################################################
 % ACKNOWLEDGMENTS, CONTRIBUTIONS
