@@ -28,7 +28,7 @@
     \item
     Is the reduction in amplitude because the visual/mechanosensory inputs which contribute to the active gaze stabilization reflex in \ea{} are simply able to cope with higher speeds than \cv{} and \tb{}?
 
-    No, it appears to be a passive, mechanical property rather than an active reflex/control system:
+    No, the data are consistent with a passive mechanical contribution rather than an active reflex/control system alone:
     
     \begin{enumerate}
         \item[-]  At intermediate freq. (10Hz), hoverfly head roll amplitude is actually higher than at high freq. (20Hz), and similar in amplitude to the other species.
@@ -37,7 +37,7 @@
         
         \item[-]  It also isn’t plausible that the visual system (via the compound eyes, at least) is contributing at the speeds encountered at >10 Hz (assuming compound eyes/halteres are main sensory inputs and contributions of other inputs are small)
         
-        \item[-]  Together, these suggest that there is an active, haltere-mediated control regime (visible at 10 Hz), and passive stabilization which does not involve sensory input at 20 Hz.
+        \item[-]  Together, these suggest that there is an active, haltere-mediated control regime (visible at 10 Hz), and a high-speed regime that could be explained by passive mechanics at 20 Hz.
         
         
     
@@ -48,7 +48,7 @@
      
      \item[-]  These demonstrate that head roll gain drops to almost zero at 25Hz in \cv{} and \tb{}.
     
-    \item[-]  With halteres removed, gain drops to or below zero at around 10--15Hz.
+    \item[-]  With halteres removed, response magnitude is reduced at around 10--15Hz, while phase indicates whether head motion adds to or reduces thorax motion.
             
     \item[-]  In the hoverfly, gain also drops within this range, but recovers again at >15Hz. Phase lag is notably longer than in the other species.
      \end{enumerate}
@@ -73,15 +73,15 @@ By plotting the distribution of retinal slip-speeds (\figslip{}) and finding the
 \end{enumerate}
 
 \item Is this behavior unique to E.a.?
-No - we also observed it in another hoverfly species:
+Possibly, but the current cross-species data should be treated cautiously:
 \begin{enumerate}
-    \item[-] Chirp-sine experiments qualitatively demonstrate similar head motion in two other species of hoverfly, \eb{} and \et{} (\figspecies{}).
+    \item[-] Chirp-sine experiments qualitatively demonstrate similar head motion in \eb{} and an illustrative single \et{} recording (\figspecies{}).
 \end{enumerate}
 
 
 \item What is different about hoverfly neck motor systems which enable this behavior?
 
-From the experiments in these three species, we believe that that distinct states of the neck may allow active control of the head to be selectively enabled/disabled. In a certain state, the neck motor system can be ‘disengaged’ to reduce stiffness, damping, friction, and actuation from the neck muscles.:
+From the experiments in syrphids, we hypothesize that distinct states of the neck may reduce active control of the head or mechanically decouple the head from the thorax. In such a state, the neck motor system could have reduced stiffness, damping, friction, and actuation from the neck muscles:
 
 \begin{enumerate}
 \item[-] observations in \eb{} of head roll >180°, both during experiments and during periods of quiescence (\figspecies{}C, \movieepisyrphus{})
@@ -89,12 +89,12 @@ From the experiments in these three species, we believe that that distinct state
 \item[-] head motion which indicated loose coupling with the thorax, for example in \et{} (\figspecies{}D, \movieeristalis{})
 \end{enumerate}
 
-\item Are these passive mechanical properties of the hoverfly head and neck motor system sufficient to explain the stabilization ie. reduction in head speed relative to the thorax, that we observed?
+\item Are these passive mechanical properties of the hoverfly head and neck motor system sufficient to explain the stabilization, i.e. reduction in head speed relative to the thorax, that we observed?
 
-Yes, with a simple model of the head-neck system:
+They may be, according to a simple model of the head-neck system:
 
 \begin{enumerate}
-\item[-] We qualitatively demonstrate that stabilization of the head occurs at high frequencies due to the inertia of the head, using a chirp stimulus (\figmodel{}).
+\item[-] We qualitatively show that passive head-neck mechanics can reduce head motion at high frequencies in a chirp simulation (\figmodel{}).
 
 \item[-] In response to constant frequency sine inputs, modelled retinal slip speeds qualitatively reproduce those seen in \ea{} at high-speeds, whereby effectiveness does not decrease with frequency (\figmodelslip{}).
 \end{enumerate}

@@ -8,29 +8,29 @@
 Wild-type, adult female flies of indeterminate age were used for all experiments.
 Blowflies, \cv{}, were collected from a colony raised in lab conditions at \SI{20}{\celsius}, on a 12:12 hour dark:light cycle. % sugar, water
 Wild horseflies, \tb{}, were caught in fields in Buckinghamshire, UK and near Ljubljana, Slovenia. % thank gregor
-Wild hoverflies, \eb{} and \et{}, were caught in Buckinghamshire, UK. 
+Wild hoverflies, \eb{} and \et{}, were caught in Buckinghamshire, UK.
 Hoverflies raised in commercial colonies were also used, transported as pupae: \ea{} from Bioflytech SL, Spain, and \eb{} from Katz Biotech AG, Germany.
 Prior to experiments, animals were kept in net cages with conspecifics.
 Individual flies were collected from their cage and cooled on ice in a vial.
-A cardboard tether was attached to the pro-thorax using beeswax. 
+A cardboard tether was attached to the pro-thorax using beeswax.
 The tether was oriented to give an approximately \SI{0}{\degree} attitude of the body during tethered-flight.
 For experiments with the halteres removed, the shaft of the halteres was severed as close as possible to its base using sharp micro-dissection scissors.
-Normal wing-stroke, leg-tuck and head movements were verified before experiments.  
-Although we considered testing anesthetized or sacrificed animals, finding a lack of inertial stabilization in this condition could have a number of possible causes, such as a disabled mechanism for switching to a passive head-neck joint. 
+Normal wing-stroke, leg-tuck and head movements were verified before experiments.
+No anesthetized or sacrificed animals were tested, and no direct manual-displacement or step-response measurements of passive head-neck mechanics were performed.
 
 \subsubsection{Experimental setup}
 Tethered animals were secured to a step-motor which was controlled by a micro-stepping driver (P808, Astrosyn).
 The motor step resolution used was either 5000 or 3200 steps per revolution, for 0--10~Hz or 15--25~Hz oscillations, respectively.
 The motor driver was controlled through Matlab (R2014a, Mathworks) via a DAQ (NI-6025E, National Instruments).
 A hemispherical false horizon made of black-painted plastic, approximately 50~mm diameter, was positioned beneath the animal with the top edge close to the eye equator.
-A slightly larger diameter translucent white plastic hemisphere was positioned above the fly to form a light diffuser which encompassed the horizon (\figchirp{A}). 
+A slightly larger diameter translucent white plastic hemisphere was positioned above the fly to form a light diffuser which encompassed the horizon (\figchirp{A}).
 Illumination was provided by four light guides (KL 1500, Schott).
 Luminance at the position of the animal was measured to be \SI{500}{Cd.m^{-2}}.
 A small opening in the front of the horizon permitted a head-on view of the animal.
 Airflow was applied continuously during experiments to encourage flight.
 
 Two high-speed cameras were used to record experiments: one for shorter experiments (Fastcam SA3, Photron) with a 100~mm macro lens (Zeiss), and one with higher storage capacity for longer experiments (Phantom v211, Vision Research) with a 180~mm macro lens (Sigma).
-Aperture sizes were adjusted between $f$/3.5--5.6  depending on the length of the animal and depth-of-field required. Frame-rates up to 1200~fps were chosen according to the length of the experiment and the stimulus frequency, ensuring at least 1 frame per \ang{2} of rotation.
+Aperture sizes were adjusted between $f$/3.5--5.6  depending on the length of the animal and depth-of-field required. Frame-rates were chosen according to the length of the experiment and the stimulus frequency, ensuring at least 1 frame per \ang{2} of rotation. In the processed fixed-frequency metadata, frame rates ranged from 50--1200~fps for \cv{}, 100--1000~fps for \tb{}, and 100--1200~fps for \ea{}. Chirp experiments were recorded at 800~fps for \cv{}, \tb{}, \eb{}, and \et{}, and at 1200~fps for \ea{}. Simulated model outputs were sampled at 500--1000~fps for fixed-frequency simulations and 960~fps for chirp simulations.
 
 \subsubsection{Stimulus protocol}
 The chirp stimulus time-series was defined as:
@@ -39,7 +39,7 @@ The chirp stimulus time-series was defined as:
     x(t)=A.sin(2\pi f_0t+\pi r t^2)\hbox{,}
 \end{equation*}
 \end{linenomath*}
-where $A$ is the oscillation amplitude (\ang{30}), $f_0$ is the initial frequency (0~Hz), $t$ is the time vector, and $r$ is the chirp rate---the rate of change in frequency---over the time interval, $T$ (10~s): 
+where $A$ is the oscillation amplitude (\ang{30}), $f_0$ is the initial frequency (0~Hz), $t$ is the time vector, and $r$ is the chirp rate---the rate of change in frequency---over the time interval, $T$ (10~s):
 \begin{linenomath*}%keep linenumbers either side, and in equation
 \begin{equation*}
     r=(f_{max}-f_0)/T
@@ -55,13 +55,18 @@ A positive and a negative chirp rate were used within each experiment:
 \end{equation*}
 \end{linenomath*}
 with a maximum frequency, $f_{max}$, of \SI{20}{Hz}.
-Experiments using constant-frequency stimuli varied in length and number of cycles, from 3~cycles at 0.06~Hz to 250~cycles at 25~Hz. 
+Experiments using constant-frequency stimuli varied in length and number of cycles, from 3~cycles at 0.06~Hz to 250~cycles at 25~Hz.
 Experiments using 15--25~Hz stimuli required an initial ramp in amplitude to overcome the inertia of the step motor: the amplitude reached \SI{\pm30}{\degree} within 2~s, and 10~s of subsequent cycles were analyzed per experiment.
 
 \subsubsection{Video analysis}
-Recorded experiments were analyzed automatically to extract the roll angles of the head and the cardboard tether in each video frame. 
-Analysis was carried out in Labview (v2013, National Instruments) using a modified version of a previously-developed custom template-matching method \citep{Parsons2008-bs}. 
-Only experiments in which the animal flew continuously for all stimulus cycles were analyzed. Subsequent analysis of roll angle time-series was carried out in Matlab (2020b, Mathworks).
+Recorded experiments were analyzed automatically to extract the roll angles of the head and the cardboard tether in each video frame.
+Analysis was carried out in Labview (v2013, National Instruments) using a modified version of a previously-developed custom template-matching method \citep{Parsons2008-bs}.
+Only experiments in which the animal flew continuously for all stimulus cycles were analyzed. Subsequent analysis of roll angle time-series was carried out in Matlab (2020b, Mathworks). The processed files preserve the trials included in the analysis, but the raw count of excluded animals or videos cannot be reconstructed from the processed data alone.
+
+\subsubsection{Statistical analysis}
+Revision analyses summarize response metrics at the level of individual flies before calculating group-level means and uncertainty intervals. For sinusoidal fixed-frequency experiments, existing MATLAB-derived gain and phase values were converted to complex frequency responses, then reported as conventional nonnegative gain magnitude and phase. Additional summaries derive the camera-frame head response from the thorax-relative stabilization response, and tracking error was calculated following the approach of \citet{Windsor2017-vu} so that stabilization performance reflects both response magnitude and phase.
+
+Intact and haltereless conditions were compared using per-fly values at each stimulus frequency. The revision analysis tables report sample sizes, effect sizes, confidence intervals, uncorrected and multiple-comparison-adjusted $p$-values, and indicate frequencies or species for which sample size is insufficient for inference. In particular, \et{} chirp data were collected from a single animal and are treated as illustrative only. Exact numerical values are exported by the reproducible analysis workflow to the revision tables under \texttt{plots/analysis/}.
 
 \subsubsection{Maximum stimulus velocity}
 For constant-frequency sinusoidal oscillations, the angular velocity of the stimulus varied throughout each cycle. For plots of slip-speed distribution (\figslip{}, \figmodelslip{}) we marked the theoretical maximum slip-speed experienced with no stabilization effort (i.e. head angle = thorax angle), which we calculated as the maximum angular velocity of the stimulus in each cycle:
@@ -70,14 +75,14 @@ For constant-frequency sinusoidal oscillations, the angular velocity of the stim
     2\pi{}\!f\!A\text{,}
 \end{equation*}
 \end{linenomath*}
-where $f$ is the oscillation frequency and $A$ is the oscillation amplitude. 
+where $f$ is the oscillation frequency and $A$ is the oscillation amplitude.
 
 \subsubsection*{Motion blur limit}
-The retinal slip speed at which motion blur occurs was approximated from a rule-of-thumb of one photoreceptor acceptance angle per response time \citep{Land2012-bu}. With an estimated range of acceptance angles of 1--\ang{2} for the species studied \citep{Horridge1976-yu, Straw2006-jc} and a response time of 10~ms, motion blur would be expected to begin to degrade visual information at slip speeds around 100--\SI[number-unit-product={}]{200}{\degree\per\s} and higher. 
+The retinal slip speed at which motion blur occurs was approximated from a rule-of-thumb of one photoreceptor acceptance angle per response time \citep{Land2012-bu}. With an estimated range of acceptance angles of 1--\ang{2} for the species studied \citep{Horridge1976-yu, Straw2006-jc} and a response time of 10~ms, motion blur would be expected to begin to degrade visual information at slip speeds around 100--\SI[number-unit-product={}]{200}{\degree\per\s} and higher.
 Note that this does not imply an upper limit to useful motion vision---responses in motion-sensitive neurons in Diptera have been recorded at greater image velocities \citep{OCarroll1996-pl}.
 
 \subsubsection{Head-neck model}
-A previously-developed model of the dynamics of blowfly gaze stabilization \citep{Sabatier2014-zh} was modified to include only the passive physical properties of the head and neck. 
+A previously-developed model of the dynamics of blowfly gaze stabilization \citep{Sabatier2014-zh} was modified to include only the passive physical properties of the head and neck.
 The following equation of motion for the head was solved at discrete time intervals:
 \begin{linenomath*}%keep linenumbers either side, and in equation
 \begin{equation*}
@@ -93,9 +98,11 @@ J = \frac{2}{3}mr^2\hbox{,}
 \end{linenomath*}
 where $m$ is the mass of the sphere and $r$ is its radius.
 
-For the results reported in \figmodel{} and \figmodelslip{A,B}, the following values for physical parameters were used: $m$~=~\SI{10e-6}{kg}, $r$~=~\SI{0.002}{m}, $J$~=~\SI{2.66e-11}{kg.m^{2}}, $k$~=~\SI{1e-8}{N.m.deg^{-1}},  $c$~=~\SI{1e-9}{N.m.s.deg^{-1}}. 
-% \qty[mode = text]{1e-9}{N.m.s.deg^{-1}} 
+For the results reported in \figmodel{} and \figmodelslip{A,B}, the following values for physical parameters were used: $m$~=~\SI{10e-6}{kg}, $r$~=~\SI{0.002}{m}, $J$~=~\SI{2.66e-11}{kg.m^{2}}, $k$~=~\SI{1e-8}{N.m.deg^{-1}},  $c$~=~\SI{1e-9}{N.m.s.deg^{-1}}.
+% \qty[mode = text]{1e-9}{N.m.s.deg^{-1}}
 The values chosen for $k$ and $c$ were one order of magnitude smaller than those estimated for the blowfly \citep{Sabatier2014-zh}, in order to investigate the proposed low stiffness and damping of the hoverfly head-neck joint.
 
 For the results reported in \figmodelslip{C}, the values estimated for the blowfly were used to investigate the effects of increased stiffness and damping: $k$~=~\SI{1e-7}{N.m.deg^{-1}},   $c$~=~\SI{1e-8}{N.m.s.deg^{-1}}. These increased values were also combined with an increased mass of the head, $m$~=~\SI{10e-5}{kg}, to demonstrate the effect of increased inertia.
+
+In the revision analysis, passive-model stiffness and damping are also fit to existing \ea{} fixed-frequency responses by minimizing the discrepancy between modeled and measured complex responses across stimulus frequencies. The fitting uses the same passive equation of motion described above, with head mass and radius fixed unless otherwise stated. Bootstrap resampling across flies is used to estimate uncertainty, and parameter-sensitivity simulations vary stiffness and damping around the fitted values to test how strongly the qualitative response depends on each parameter. These fitted parameters and sensitivity summaries are reported in the reproducible revision tables under \texttt{plots/analysis/}; they should be interpreted as model parameters consistent with the behavioral data, not as direct measurements of biological head-neck stiffness or damping.
 \end{document}

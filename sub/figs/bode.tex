@@ -18,7 +18,7 @@
 \renewcommand{\familydefault}{\sfdefault}\normalfont
 
 \centering
-% \ifintersperse\else\centering\fi % less than fullwidth only 
+% \ifintersperse\else\centering\fi % less than fullwidth only
 
 \ifshowfig
 \includegraphics[width=\figwidth\textwidth]{\figfile} \else \fi
@@ -27,18 +27,17 @@
 \caption[]{
 \label{fig:bode}
 \iftwocolumn\else\begin{internallinenumbers}\fi
-\textbf{Gain and phase of head roll frequency-response}
+\textbf{Gain magnitude and phase of head roll frequency response}
 
  \begin{enumerate}
 
-    \item Average gain of the head roll response for the intact blowfly (color trace) and after removing the halteres (gray trace). Data obtained from experiments using constant-frequency sinusoidal stimuli. Shaded area shows mean ± standard error (\cvicina{}: \nval{5--13}). Head and thorax amplitudes are measured from the camera frame of reference, as in \figchirp{}. \textbf{A':} Corresponding phase angle of head roll response for the data shown in \textbf{A}.
-        
-    \item As in \textbf{A}, for the horsefly (\tbromius{}: \nval{8}). Negative gain values at 20 and 25~Hz with the halteres removed indicate increased motion of the head relative to the motion of the thorax.
-    
-    \item As in \textbf{A}, for the hoverfly (\eaeneus{}: \nval{6}). Gray shaded area indicates high-frequency range in which gain is unaffected by removing the halteres
-    (gain: \pval{0.33} at 15~Hz, \pval{0.53} at 20~Hz, \pval{0.33} at 25~Hz, Wilcoxon rank-sum test).
-    \textbf{C':} Gray shaded area indicates high-frequency range in which gain is unaffected by removing the halteres (phase: \pval[<]{0.005} at 15~Hz, \pval{0.041} at 20~Hz, \pval{0.47} at 25~Hz, Wilcoxon rank-sum test).
- 
+    \item Average nonnegative gain magnitude of the head roll response for the intact blowfly (color trace) and after removing the halteres (gray trace). Data obtained from experiments using constant-frequency sinusoidal stimuli. Shaded area shows mean ± standard deviation (\cvicina{}: \nval{5--13}). Head and thorax amplitudes are measured from the camera frame of reference, as in \figchirp{}. \textbf{A':} Corresponding phase angle of head roll response for the data shown in \textbf{A}. Revised analysis tables additionally report thorax-relative responses, tracking error, sample sizes, and statistical comparisons.
+
+    \item As in \textbf{A}, for the horsefly (\tbromius{}: \nval{8}). Phase at high frequencies with the halteres removed indicates head motion that can add to the motion of the thorax rather than reduce it.
+
+    \item As in \textbf{A}, for the hoverfly (\eaeneus{}: \nval{6}). Gray shaded area indicates the high-frequency range in which intact and haltereless responses are compared in the revised statistical analysis tables.
+    \textbf{C':} Corresponding phase angle of head roll response for the data shown in \textbf{C}.
+
  \end{enumerate}
 \iftwocolumn\else\end{internallinenumbers}\fi
 }%
